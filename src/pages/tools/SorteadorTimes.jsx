@@ -9,7 +9,7 @@ import { Trash2, Shuffle, Play, Timer, Target, ListOrdered } from 'lucide-react'
 import { ToolLayout, Panel, ErrorList, Segmented, Field, CopyButton, inputCls } from '../../components/tools/ui';
 import ExportTeamsImage from '../../components/tools/ExportTeamsImage';
 import { TOOLS } from '../../content/toolsCatalog';
-import { balanceTeams, teamCount } from '../../utils/teamBalancer';
+import { balanceTeams, planDraw, teamSizes } from '../../utils/teamBalancer';
 import { parseDetailedPlayerList, normalizeName } from '../../utils/parseDetailedPlayerList';
 
 const tool = TOOLS.find((t) => t.slug === 'sorteador');
@@ -31,7 +31,8 @@ export default function SorteadorTimes() {
   const [paste, setPaste] = useState('');
   const [perTeam, setPerTeam] = useState(5);
   const [perTeamText, setPerTeamText] = useState('5'); // texto digitado (permite apagar/digitar livremente)
-  const [leftover, setLeftover] = useState('reserve');
+  const [leftover, setLeftover] = useState('reserve'); // reserve | incomplete | substitute
+  const [gkMode, setGkMode] = useState('fixed'); // fixed (conta no time) | separate (vaga à parte) | court (fila da quadra)
   const [result, setResult] = useState(null);
   const [formError, setFormError] = useState('');
   const [importInfo, setImportInfo] = useState(null); // { text, warnings } após importar uma lista
@@ -55,8 +56,10 @@ export default function SorteadorTimes() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(players)); } catch { /* storage cheio */ }
   }, [players, loaded]);
 
-  const need = perTeam * 2;
-  const numTeams = teamCount(players.length, perTeam, leftover);
+  const plan = useMemo(() => planDraw(players, perTeam, leftover, gkMode), [players, perTeam, leftover, gkMode]);
+  const need = plan.minPool;
+  const numTeams = plan.numTeams;
+  const lineOnly = plan.resolved !== 'fixed'; // goleiros fora da conta de jogadores por time
   const allEqualLevels = players.length > 0 && players.every((p) => p.stars === players[0].stars);
 
   // Compara sem diferenciar maiúsculas e acentos (João = joao), igual à importação.
@@ -129,20 +132,50 @@ export default function SorteadorTimes() {
 
   const errors = useMemo(() => {
     const e = [];
-    if (players.length < need) e.push(`Com ${perTeam} por time, são necessários pelo menos ${need} jogadores (faltam ${need - players.length}).`);
-    else if (numTeams < 2) e.push('Jogadores insuficientes para formar 2 times.');
+    if (plan.pool < plan.minPool) {
+      const falta = plan.minPool - plan.pool;
+      if (lineOnly) e.push(`Sem contar os goleiros, com ${perTeam} por time, são necessários pelo menos ${plan.minPool} jogadores de linha (faltam ${falta}).`);
+      else if (leftover === 'reserve') e.push(`Com ${perTeam} por time, são necessários pelo menos ${plan.minPool} jogadores (faltam ${falta}).`);
+      else e.push(`Com ${perTeam} por time, são necessários pelo menos ${plan.minPool} jogadores para formar 2 times (faltam ${falta}).`);
+    } else if (numTeams < 2) e.push('Jogadores insuficientes para formar 2 times.');
     return e;
-  }, [players.length, need, perTeam, numTeams]);
+  }, [plan, lineOnly, perTeam, leftover, numTeams]);
+
+  // Textos de ajuda das duas escolhas, com o exemplo calculado para a lista atual.
+  const leftoverHint = (() => {
+    const base = {
+      reserve: `Todos os times com ${perTeam}; quem sobrar fica na reserva.`,
+      incomplete: `Fecha os times com ${perTeam} e deixa só o último incompleto; quem falta vem de suplentes de outros times.`,
+      substitute: 'Todos jogam e a falta é dividida entre os times (por exemplo, todos com 1 a menos).',
+    }[leftover];
+    if (!players.length || errors.length) return base;
+    const sz = teamSizes(plan.pool, numTeams, perTeam, leftover);
+    const resto = plan.pool - sz.reduce((a, b) => a + b, 0);
+    return `${base} Com ${plan.pool} ${lineOnly ? 'jogadores de linha' : 'jogadores'}: ${sz.join(' + ')}${resto > 0 ? `, mais ${resto} na reserva` : ''}.`;
+  })();
+  const gkHint = {
+    fixed: 'O goleiro é 1 dos jogadores por time, o dia todo.',
+    separate: `O goleiro não entra na conta: cada time tem ${perTeam} de linha + 1 goleiro (se houver).`,
+    court: 'Com exatamente 1 goleiro por time, ele fica fixo no time; senão o goleiro é da quadra (fila), não do time.',
+  }[gkMode];
+  const gkNote = plan.gks === 0
+    ? 'Nenhum goleiro na lista: marque a posição "Goleiro" nos jogadores para usar esta opção.'
+    : gkMode === 'court'
+      ? (plan.resolved === 'fixed'
+        ? `Com ${plan.gks} ${plan.gks === 1 ? 'goleiro' : 'goleiros'} e ${numTeams} times: um fixo em cada time.`
+        : `Com ${plan.gks} ${plan.gks === 1 ? 'goleiro' : 'goleiros'} e ${numTeams} times: os goleiros ficam numa fila da quadra, fora dos times.`)
+      : null;
 
   const draw = () => {
     if (errors.length) return;
-    const r = balanceTeams(players, numTeams, perTeam, leftover);
+    const r = balanceTeams(players, numTeams, perTeam, leftover, Math.random, gkMode);
     setResult(r);
     setTimeout(() => resultRef.current?.focus(), 0);
   };
 
   const resultText = result && [
-    ...result.teams.map((t) => `${t.name}\n${t.players.map((p) => `- ${p.name}${p.position === 'goleiro' ? ' (goleiro)' : ''}`).join('\n')}`),
+    ...result.teams.map((t) => `${t.name}${t.missing > 0 ? ` (faltam ${t.missing}: completar com suplentes)` : ''}\n${t.players.map((p) => `- ${p.name}${p.position === 'goleiro' ? ' (goleiro)' : ''}`).join('\n')}`),
+    result.goalkeeperQueue.length ? `GOLEIROS DA QUADRA\n${result.goalkeeperQueue.map((p) => `- ${p.name}`).join('\n')}` : null,
     result.reserves.length ? `RESERVAS\n${result.reserves.map((p) => `- ${p.name}`).join('\n')}` : null,
   ].filter(Boolean).join('\n\n');
 
@@ -163,20 +196,20 @@ export default function SorteadorTimes() {
       howTo={[
         'Adicione os jogadores um a um ou cole a lista do grupo, um por linha. Só o nome já basta ("1. João": entra como "na média" e "linha"). Para já trazer tudo preenchido, use "1. João - Linha - 2" (nível: 1 abaixo da média, 2 na média, 3 acima da média; posição: Linha ou Goleiro).',
         'Ajuste o nível (abaixo, na média ou acima) e a posição (linha ou goleiro) de cada jogador na lista.',
-        'Defina quantos jogam por time e o que fazer com quem sobrar. Clique em sortear; sorteie de novo quantas vezes quiser.',
+        'Defina quantos jogam por time, o que fazer com quem sobrar (reserva, último time incompleto com suplentes, ou dividir a falta) e como contar o goleiro. Clique em sortear; sorteie de novo quantas vezes quiser.',
         'Copie os times para mandar no grupo ou clique em "Começar a partida" para abrir o placar com cronômetro e fila de times.',
       ]}
       premises={[
-        'Goleiros são distribuídos primeiro, um por time. Se houver mais goleiros que times, os que sobram jogam na linha.',
+        'Goleiros são distribuídos primeiro, um por time. Em "Conta no time", o goleiro é 1 dos jogadores por time e os que sobram jogam na linha. Em "Vaga à parte", ele não entra na conta (time = jogadores de linha + 1 goleiro) e os que sobram ficam na reserva. Em "Fila da quadra", o goleiro só fica fixo no time se houver exatamente 1 por time; senão os goleiros formam uma fila da quadra, fora dos times.',
         'Os demais jogadores são ordenados por nível e distribuídos em serpentina (A B C D, D C B A, A B C D…), para que cada time receba craques, medianos e iniciantes em proporção parecida. Dentro do mesmo nível, a ordem é aleatória.',
-        'Com "Sobra vira reserva", todos os times têm o mesmo tamanho e quem sobra fica na reserva. Com "Time com suplente", todos jogam e os primeiros times ficam com um jogador a mais.',
+        'Com "Vira reserva", todos os times têm o mesmo tamanho e quem sobra fica na reserva. Com "Último time incompleto", os times fecham com o número escolhido e só o último fica com menos jogadores; o sorteio avisa quantos suplentes faltam para completá-lo. Com "Dividir a falta", todos jogam e a falta é dividida entre os times.',
       ]}
       limitations="O equilíbrio depende dos níveis que você informar: o método é uma heurística e não garante times idênticos, principalmente com poucos jogadores. Se ninguém tiver nível definido, o sorteio é praticamente aleatório."
     >
       <Panel>
         <div className="grid grid-cols-3 gap-3 items-end">
           <div className="col-span-3 sm:col-span-1">
-            <Field label="Jogadores por time" hint={`Mínimo de ${need} jogadores`}>
+            <Field label="Jogadores por time" hint={`Mínimo de ${need} jogadores${lineOnly ? ' de linha' : ''}`}>
               <input
                 type="number"
                 inputMode="numeric"
@@ -190,9 +223,23 @@ export default function SorteadorTimes() {
             </Field>
           </div>
           <div className="col-span-3 sm:col-span-2">
-            <Segmented label="Se sobrar gente" options={[{ value: 'reserve', label: 'Vira reserva' }, { value: 'substitute', label: 'Time com suplente' }]} value={leftover} onChange={(v) => { setLeftover(v); setResult(null); }} />
+            <Segmented
+              label="Se sobrar gente"
+              options={[{ value: 'reserve', label: 'Vira reserva' }, { value: 'incomplete', label: 'Último time incompleto' }, { value: 'substitute', label: 'Dividir a falta' }]}
+              value={leftover}
+              onChange={(v) => { setLeftover(v); setResult(null); }}
+            />
           </div>
         </div>
+        <p className="text-[11px] opacity-60">{leftoverHint}</p>
+
+        <Segmented
+          label="Goleiro no sorteio"
+          options={[{ value: 'fixed', label: 'Conta no time' }, { value: 'separate', label: 'Vaga à parte' }, { value: 'court', label: 'Fila da quadra' }]}
+          value={gkMode}
+          onChange={(v) => { setGkMode(v); setResult(null); }}
+        />
+        <p className="text-[11px] opacity-60">{gkHint}{gkNote ? <> <span className="text-cyan-electric">{gkNote}</span></> : null}</p>
       </Panel>
 
       <Panel>
@@ -309,13 +356,19 @@ export default function SorteadorTimes() {
             {result.teams.map((t) => (
               <div key={t.id} className="card-glass rounded-xl border border-border-mid p-4">
                 <h3 className="text-sm font-black text-cyan-electric">{t.name}</h3>
-                <p className="text-[11px] opacity-50 mb-2">{t.players.length} jogadores · soma de níveis {t.starSum}</p>
+                <p className="text-[11px] opacity-50 mb-2">{t.players.length} {t.players.length === 1 ? 'jogador' : 'jogadores'} · soma de níveis {t.starSum}</p>
+                {t.missing > 0 && (
+                  <p className="text-[11px] text-yellow-300 mb-2">Faltam {t.missing}: complete com {t.missing === 1 ? 'um suplente' : 'suplentes'} de outros times.</p>
+                )}
                 <ul className="text-sm space-y-1">
                   {t.players.map((p) => <li key={p.id}>{p.name}{p.position === 'goleiro' ? ' 🧤' : ''}</li>)}
                 </ul>
               </div>
             ))}
           </div>
+          {result.goalkeeperQueue.length > 0 && (
+            <p className="text-sm"><strong>Goleiros da quadra (fila):</strong> {result.goalkeeperQueue.map((p) => p.name).join(', ')}. Os dois primeiros defendem a partida e os demais esperam a vez.</p>
+          )}
           {result.reserves.length > 0 && (
             <p className="text-sm"><strong>Reservas:</strong> {result.reserves.map((p) => p.name).join(', ')}</p>
           )}

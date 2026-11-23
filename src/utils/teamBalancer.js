@@ -13,15 +13,68 @@ import { shuffle } from './tournamentMath';
 
 export const POSITIONS = { LINE: 'linha', GK: 'goleiro' };
 
+export const GK_MODES = { FIXED: 'fixed', SEPARATE: 'separate', COURT: 'court' };
+
+/**
+ * Quantos jogadores cabem em cada time quando `count` jogadores entram na conta.
+ *   'reserve'              : todos com `perTeam`; quem sobra não entra na conta (vira reserva).
+ *   'incomplete'           : times fechados com `perTeam`; a falta fica toda no ÚLTIMO time.
+ *   'substitute' / 'fill'  : todos jogam; a falta é dividida entre os times (diferença de até 1).
+ */
+export function teamSizes(count, numTeams, perTeam, leftoverStrategy = 'reserve') {
+  if (numTeams < 1) return [];
+  if (leftoverStrategy === 'reserve') return Array(numTeams).fill(perTeam);
+  if (leftoverStrategy === 'incomplete') {
+    const sizes = Array(numTeams).fill(perTeam);
+    sizes[numTeams - 1] = Math.max(0, Math.min(perTeam, count - perTeam * (numTeams - 1)));
+    return sizes;
+  }
+  const base = Math.floor(count / numTeams);
+  const extra = count % numTeams;
+  return Array.from({ length: numTeams }, (_, i) => (i < extra ? base + 1 : base));
+}
+
+/**
+ * Planeja o sorteio: quantos times saem e como o goleiro é tratado.
+ *   gkMode 'fixed'   (conta no time): o goleiro é 1 dos `perTeam` jogadores do time.
+ *   gkMode 'separate' (vaga à parte): o goleiro NÃO entra na conta; time = `perTeam` de linha + 1 goleiro.
+ *   gkMode 'court'   (fila da quadra): goleiro fixo no time só se houver exatamente 1 por time;
+ *                     senão os goleiros ficam numa fila da quadra, fora dos times (como no app).
+ * `pool` = quantos jogadores entram na conta de formar times; `minPool` = mínimo para 2 times.
+ */
+export function planDraw(players, perTeam, leftoverStrategy = 'reserve', gkMode = GK_MODES.FIXED) {
+  const total = players.length;
+  const gks = players.filter((p) => p.position === POSITIONS.GK).length;
+  const line = total - gks;
+  const countIfFixed = teamCount(total, perTeam, leftoverStrategy);
+
+  let resolved = 'fixed';
+  if (gkMode === GK_MODES.SEPARATE) resolved = 'separate';
+  else if (gkMode === GK_MODES.COURT) resolved = countIfFixed > 0 && gks === countIfFixed ? 'fixed' : 'queue';
+
+  const pool = resolved === 'fixed' ? total : line;
+  const numTeams = resolved === 'fixed' ? countIfFixed : teamCount(line, perTeam, leftoverStrategy);
+  const minPool = leftoverStrategy === 'reserve' ? perTeam * 2 : perTeam + 1;
+  return { resolved, numTeams, pool, minPool, gks, line, total };
+}
+
 /**
  * @param {Array<{id:any,name:string,position:'linha'|'goleiro',stars:number}>} players
  * @param {number} numTeams
  * @param {number} playersPerTeam
- * @param {'reserve'|'fill'|'substitute'} leftoverStrategy
+ * @param {'reserve'|'incomplete'|'fill'|'substitute'} leftoverStrategy
  *   'reserve': todos os times têm playersPerTeam; quem sobra vira reserva.
- *   'fill' / 'substitute': todos entram; times do início ficam com 1 a mais.
+ *   'incomplete': times fechados com playersPerTeam; só o último fica incompleto.
+ *   'fill' / 'substitute': todos entram; a falta é dividida (times do início ficam com 1 a mais).
+ * @param {() => number} rng
+ * @param {'fixed'|'separate'|'court'} gkMode  ver planDraw (padrão 'fixed' = comportamento antigo).
+ * @returns {{teams: Array, reserves: Array, goalkeeperQueue: Array}}
+ *   Cada time traz `target` (tamanho ideal) e `missing` (quantos faltam para completar).
  */
-export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy = 'reserve', rng = Math.random) {
+export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy = 'reserve', rng = Math.random, gkMode = GK_MODES.FIXED) {
+  const plan = planDraw(players, playersPerTeam, leftoverStrategy, gkMode);
+  const mode = plan.resolved; // 'fixed' | 'separate' | 'queue'
+
   const goalies = shuffle(players.filter((p) => p.position === POSITIONS.GK), rng);
   let outfield = shuffle(players.filter((p) => p.position !== POSITIONS.GK), rng);
 
@@ -30,29 +83,35 @@ export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy
     name: `TIME ${String.fromCharCode(65 + i)}`,
     players: [],
     starSum: 0,
+    target: playersPerTeam,
+    missing: 0,
   }));
 
-  const capacities = Array(numTeams).fill(playersPerTeam);
-  if (leftoverStrategy !== 'reserve') {
-    const base = Math.floor(players.length / numTeams);
-    const extra = players.length % numTeams;
-    for (let i = 0; i < numTeams; i++) capacities[i] = i < extra ? base + 1 : base;
-  }
+  // fixed: o goleiro conta na capacidade (todos os jogadores entram na conta).
+  // separate/queue: só os jogadores de linha entram na conta (o goleiro é vaga à parte ou fica na fila).
+  const capacities = teamSizes(mode === 'fixed' ? players.length : outfield.length, numTeams, playersPerTeam, leftoverStrategy);
 
   goalies.sort((a, b) => b.stars - a.stars);
-  for (let i = 0; i < numTeams && goalies.length > 0; i++) {
-    const g = goalies.shift();
-    teams[i].players.push(g);
-    teams[i].starSum += g.stars;
+  const goalkeeperQueue = [];
+  const reserves = [];
+  if (mode === 'queue') {
+    goalkeeperQueue.push(...goalies.splice(0));
+  } else {
+    for (let i = 0; i < numTeams && goalies.length > 0; i++) {
+      const g = goalies.shift();
+      teams[i].players.push(g);
+      teams[i].starSum += g.stars;
+      if (mode === 'separate') { capacities[i] += 1; teams[i].target += 1; } // vaga à parte: não ocupa vaga de linha
+    }
+    // Goleiros que sobraram: na vaga à parte viram reserva; em "conta no time" jogam na linha (comportamento antigo).
+    if (mode === 'separate') reserves.push(...goalies.splice(0));
   }
-  // Goleiros que sobraram jogam na linha / viram reserva.
   outfield = [...outfield, ...goalies];
   // sort estável: empates mantêm a ordem aleatória do shuffle
   outfield.sort((a, b) => b.stars - a.stars);
 
   let direction = 1;
   let teamIndex = 0;
-  const reserves = [];
   const advance = () => {
     teamIndex += direction;
     if (teamIndex >= numTeams) { direction = -1; teamIndex = numTeams - 1; }
@@ -74,7 +133,9 @@ export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy
     teams[teamIndex].starSum += player.stars;
     advance();
   }
-  return { teams, reserves };
+
+  teams.forEach((t) => { t.missing = Math.max(0, t.target - t.players.length); });
+  return { teams, reserves, goalkeeperQueue };
 }
 
 /** Número de times possível para uma lista de jogadores. */

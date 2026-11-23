@@ -278,3 +278,62 @@ describe('Controle financeiro', () => {
     expect(screen.queryByLabelText('Despesas: descrição 2')).toBeNull();
   });
 });
+
+describe('Sorteador — sobra de jogadores e goleiro', () => {
+  const lista = (n, gks = 0) => Array.from({ length: n }, (_, i) => (i < gks ? `Goleiro${i + 1} - Goleiro - 2` : `Jogador${i + 1} - Linha - 2`)).join('\n');
+  const preparar = (texto, porTime) => {
+    localStorage.clear();
+    wrap(<SorteadorTimes />);
+    type('Jogadores por time', String(porTime));
+    type(/Ou cole uma lista/i, texto);
+    fireEvent.click(screen.getByRole('button', { name: 'Importar lista' }));
+  };
+  const sortear = () => fireEvent.click(screen.getByRole('button', { name: /Sortear times/i }));
+
+  it('último time incompleto: 13 jogadores, 4 por time → 4 + 4 + 4 + 1 e avisa quantos suplentes faltam', () => {
+    preparar(lista(13), 4);
+    fireEvent.click(screen.getByRole('button', { name: 'Último time incompleto' }));
+    expect(screen.getByText(/4 \+ 4 \+ 4 \+ 1/)).toBeInTheDocument();
+    sortear();
+    const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
+    expect(within(teams).getAllByRole('listitem')).toHaveLength(13);
+    expect(within(teams).getByText(/1 jogador ·/)).toBeInTheDocument();
+    expect(within(teams).getByText(/Faltam 3: complete com suplentes de outros times/)).toBeInTheDocument();
+  });
+
+  it('dividir a falta mantém o jeito antigo: 13 jogadores → 4 + 3 + 3 + 3', () => {
+    preparar(lista(13), 4);
+    fireEvent.click(screen.getByRole('button', { name: 'Dividir a falta' }));
+    expect(screen.getByText(/4 \+ 3 \+ 3 \+ 3/)).toBeInTheDocument();
+  });
+
+  it('vaga à parte: o goleiro não entra na conta (5 de linha + 1 goleiro por time)', () => {
+    preparar(lista(12, 2), 5);
+    fireEvent.click(screen.getByRole('button', { name: 'Vaga à parte' }));
+    sortear();
+    const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
+    expect(within(teams).getAllByRole('listitem')).toHaveLength(12);
+    expect(within(teams).getAllByText(/6 jogadores ·/)).toHaveLength(2);
+  });
+
+  it('fila da quadra: goleiros em número diferente dos times ficam numa fila, fora dos times', () => {
+    preparar(lista(13, 3), 5);
+    fireEvent.click(screen.getByRole('button', { name: 'Fila da quadra' }));
+    sortear();
+    expect(screen.getByText(/Goleiros da quadra \(fila\):/)).toBeInTheDocument();
+    const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
+    expect(within(teams).getAllByRole('listitem')).toHaveLength(10);
+  });
+
+  it('avisa que não há goleiro na lista quando o modo de goleiro é irrelevante', () => {
+    preparar(lista(10), 5);
+    expect(screen.getByText(/Nenhum goleiro na lista/)).toBeInTheDocument();
+  });
+
+  it('mínimo para formar 2 times muda com o modo: incompleto aceita 5 jogadores com 4 por time', () => {
+    preparar(lista(5), 4);
+    expect(screen.getByRole('alert').textContent).toMatch(/pelo menos 8 jogadores/i);
+    fireEvent.click(screen.getByRole('button', { name: 'Último time incompleto' }));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+});
