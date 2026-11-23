@@ -290,15 +290,58 @@ describe('Sorteador — sobra de jogadores e goleiro', () => {
   };
   const sortear = () => fireEvent.click(screen.getByRole('button', { name: /Sortear times/i }));
 
-  it('último time incompleto: 13 jogadores, 4 por time → 4 + 4 + 4 + 1 e avisa quantos suplentes faltam', () => {
+  it('incompleto: 13 jogadores, 4 por time → 4 + 4 + 4 + 1 e avisa quantos suplentes faltam', () => {
     preparar(lista(13), 4);
-    fireEvent.click(screen.getByRole('button', { name: 'Último time incompleto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Incompleto' }));
     expect(screen.getByText(/4 \+ 4 \+ 4 \+ 1/)).toBeInTheDocument();
     sortear();
     const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
     expect(within(teams).getAllByRole('listitem')).toHaveLength(13);
     expect(within(teams).getByText(/1 jogador ·/)).toBeInTheDocument();
     expect(within(teams).getByText(/Faltam 3: complete com suplentes de outros times/)).toBeInTheDocument();
+  });
+
+  it('18 jogadores, 4 por time: Incompleto = 4+4+4+4+2 (um time só) e Dividir a falta = 4+4+4+3+3', () => {
+    preparar(lista(18), 4);
+    fireEvent.click(screen.getByRole('button', { name: 'Incompleto' }));
+    expect(screen.getByText(/4 \+ 4 \+ 4 \+ 4 \+ 2/)).toBeInTheDocument();
+    sortear();
+    const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
+    expect(within(teams).getAllByText(/4 jogadores ·/)).toHaveLength(4);
+    expect(within(teams).getAllByText(/2 jogadores ·/)).toHaveLength(1);
+    expect(within(teams).getByText(/Faltam 2: complete com suplentes/)).toBeInTheDocument();
+    expect(within(teams).getAllByText(/média 2,0/)).toHaveLength(5); // todos com nível 2: média igual em todos os times
+    fireEvent.click(screen.getByRole('button', { name: 'Dividir a falta' }));
+    expect(screen.getByText(/4 \+ 4 \+ 4 \+ 3 \+ 3/)).toBeInTheDocument();
+  });
+
+  it('o texto copiado leva a marca e o link do Draft Play', async () => {
+    const writeText = vi.fn().mockResolvedValue();
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    preparar(lista(8), 4);
+    sortear();
+    fireEvent.click(screen.getByRole('button', { name: /Copiar times/i }));
+    await waitFor(() => expect(writeText).toHaveBeenCalled());
+    const copiado = writeText.mock.calls[0][0];
+    expect(copiado).toMatch(/TIME A/);
+    expect(copiado).toMatch(/Sorteio feito no Draft Play: https:\/\/www\.draftplay\.app\.br\/ferramentas\/sorteador$/);
+  });
+
+  it('a imagem dos times leva a marca e o link do Draft Play', () => {
+    preparar(lista(8), 4);
+    sortear();
+    // O cartão da imagem fica fora da tela (aria-hidden), mas está no DOM.
+    expect(document.body.textContent).toMatch(/DRAFT PLAY/);
+    expect(document.body.textContent).toMatch(/Sorteio feito no Draft Play/);
+    expect(document.body.textContent).toMatch(/www\.draftplay\.app\.br\/ferramentas\/sorteador/);
+  });
+
+  it('as opções aparecem como cartões com explicação', () => {
+    preparar(lista(10), 5);
+    expect(screen.getByText(/a falta fica concentrada em 1 time/i)).toBeInTheDocument();
+    expect(screen.getByText(/Goleiro nunca entra na conta de linha/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reserva' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Conta no time' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('dividir a falta mantém o jeito antigo: 13 jogadores → 4 + 3 + 3 + 3', () => {
@@ -320,7 +363,8 @@ describe('Sorteador — sobra de jogadores e goleiro', () => {
     preparar(lista(13, 3), 5);
     fireEvent.click(screen.getByRole('button', { name: 'Fila da quadra' }));
     sortear();
-    expect(screen.getByText(/Goleiros da quadra \(fila\):/)).toBeInTheDocument();
+    // aparece na tela e também no cartão da imagem (fora da tela)
+    expect(screen.getAllByText(/Goleiros da quadra \(fila\):/)).toHaveLength(2);
     const teams = screen.getByLabelText('Times sorteados', { selector: 'section' });
     expect(within(teams).getAllByRole('listitem')).toHaveLength(10);
   });
@@ -330,10 +374,10 @@ describe('Sorteador — sobra de jogadores e goleiro', () => {
     expect(screen.getByText(/Nenhum goleiro na lista/)).toBeInTheDocument();
   });
 
-  it('mínimo para formar 2 times muda com o modo: incompleto aceita 5 jogadores com 4 por time', () => {
+  it('mínimo para formar 2 times muda com o modo: Incompleto aceita 5 jogadores com 4 por time', () => {
     preparar(lista(5), 4);
     expect(screen.getByRole('alert').textContent).toMatch(/pelo menos 8 jogadores/i);
-    fireEvent.click(screen.getByRole('button', { name: 'Último time incompleto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Incompleto' }));
     expect(screen.queryByRole('alert')).toBeNull();
   });
 });

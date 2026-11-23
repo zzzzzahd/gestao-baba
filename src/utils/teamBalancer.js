@@ -59,6 +59,68 @@ export function planDraw(players, perTeam, leftoverStrategy = 'reserve', gkMode 
 }
 
 /**
+ * Escolhe `k` jogadores para o time incompleto de forma que a MÉDIA de nível dele fique
+ * parecida com a média de todos (o time tem menos gente, então a soma não pode igualar).
+ *  - k = 1: sorteio puro, sem olhar nível (quem sobrou, sobrou).
+ *  - k >= 2: divide a lista (ordenada por nível) em k faixas, tira um de cada faixa ao acaso
+ *    e, entre várias tentativas, fica com a amostra de média mais próxima da média geral.
+ * `sorted` precisa estar ordenado do maior para o menor nível.
+ */
+function pickRepresentative(sorted, k, rng) {
+  const n = sorted.length;
+  if (k <= 0 || n === 0) return [];
+  if (k >= n) return [...sorted];
+  if (k === 1) return [sorted[Math.floor(rng() * n)]];
+  const mean = (arr) => arr.reduce((a, p) => a + p.stars, 0) / arr.length;
+  const target = mean(sorted);
+  const bounds = Array.from({ length: k + 1 }, (_, i) => Math.round((i * n) / k));
+  let best = null;
+  let bestDiff = Infinity;
+  for (let t = 0; t < 60; t++) {
+    const sample = [];
+    for (let b = 0; b < k; b++) {
+      const lo = bounds[b];
+      const hi = bounds[b + 1];
+      sample.push(sorted[lo + Math.floor(rng() * (hi - lo))]);
+    }
+    const diff = Math.abs(mean(sample) - target);
+    if (diff < bestDiff - 1e-9) { best = sample; bestDiff = diff; }
+  }
+  return best;
+}
+
+/**
+ * Ajuste fino só entre os times cheios (modo incompleto): enquanto trocar dois jogadores de linha
+ * entre o time de maior soma e o de menor soma diminuir a diferença, troca. Não mexe em goleiros
+ * nem no tamanho de nenhum time.
+ */
+function improveFullTeams(teams) {
+  const isLine = (p) => p.position !== POSITIONS.GK;
+  for (let iter = 0; iter < 200; iter++) {
+    const hi = teams.reduce((a, t) => (t.starSum > a.starSum ? t : a));
+    const lo = teams.reduce((a, t) => (t.starSum < a.starSum ? t : a));
+    const gap = hi.starSum - lo.starSum;
+    if (gap <= 1) return;
+    let best = null;
+    let bestGap = gap;
+    for (const a of hi.players.filter(isLine)) {
+      for (const b of lo.players.filter(isLine)) {
+        const d = a.stars - b.stars;
+        if (d <= 0) continue;
+        const novo = Math.abs(gap - 2 * d);
+        if (novo < bestGap) { best = [a, b, d]; bestGap = novo; }
+      }
+    }
+    if (!best) return;
+    const [a, b, d] = best;
+    hi.players[hi.players.indexOf(a)] = b;
+    lo.players[lo.players.indexOf(b)] = a;
+    hi.starSum -= d;
+    lo.starSum += d;
+  }
+}
+
+/**
  * @param {Array<{id:any,name:string,position:'linha'|'goleiro',stars:number}>} players
  * @param {number} numTeams
  * @param {number} playersPerTeam
@@ -110,6 +172,19 @@ export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy
   // sort estável: empates mantêm a ordem aleatória do shuffle
   outfield.sort((a, b) => b.stars - a.stars);
 
+  // Incompleto: o último time recebe uma amostra representativa (média parecida com a dos outros;
+  // se faltar só 1 jogador, ele é escolhido ao acaso). O restante entra na serpentina dos times cheios.
+  if (leftoverStrategy === 'incomplete' && numTeams >= 2) {
+    const last = teams[numTeams - 1];
+    const vagas = capacities[numTeams - 1] - last.players.length;
+    const picked = vagas > 0 ? pickRepresentative(outfield, vagas, rng) : [];
+    if (picked.length) {
+      const pickedSet = new Set(picked);
+      outfield = outfield.filter((p) => !pickedSet.has(p));
+      picked.forEach((p) => { last.players.push(p); last.starSum += p.stars; });
+    }
+  }
+
   let direction = 1;
   let teamIndex = 0;
   const advance = () => {
@@ -133,6 +208,8 @@ export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy
     teams[teamIndex].starSum += player.stars;
     advance();
   }
+
+  if (leftoverStrategy === 'incomplete' && numTeams >= 3) improveFullTeams(teams.slice(0, numTeams - 1));
 
   teams.forEach((t) => { t.missing = Math.max(0, t.target - t.players.length); });
   return { teams, reserves, goalkeeperQueue };

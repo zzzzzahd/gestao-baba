@@ -72,6 +72,10 @@ describe('sobra de jogadores: último time incompleto x dividir a falta', () => 
   it('incomplete: 14 jogadores → 4,4,4,2 (só o último fica incompleto)', () => {
     expect(sizes(draw(mk(14), 4, 'incomplete'))).toEqual([4, 4, 4, 2]);
   });
+  it('incomplete: 18 jogadores, 4 por time → 4,4,4,4,2 (e dividir a falta dá 4,4,4,3,3)', () => {
+    expect(sizes(draw(mk(18), 4, 'incomplete'))).toEqual([4, 4, 4, 4, 2]);
+    expect(sizes(draw(mk(18), 4, 'substitute'))).toEqual([4, 4, 4, 3, 3]);
+  });
   it('incomplete: lista exata → todos completos, ninguém faltando', () => {
     const r = draw(mk(12), 4, 'incomplete');
     expect(sizes(r)).toEqual([4, 4, 4]);
@@ -153,6 +157,110 @@ describe('nenhum jogador some nem se repete (todas as combinações)', () => {
           }
         }
       }
+    }
+  });
+});
+
+describe('incompleto: o último time também fica equilibrado', () => {
+  const rnd = (n) => Array.from({ length: n }, (_, i) => ({ id: i, name: `J${i}`, position: 'linha', stars: 1 + Math.floor(Math.random() * 3) }));
+  const avg = (ps) => ps.reduce((a, p) => a + p.stars, 0) / ps.length;
+
+  it('a média de nível do último time fica perto da média geral (18 jogadores, 4 por time)', () => {
+    let soma = 0;
+    const N = 300;
+    for (let k = 0; k < N; k++) {
+      const pl = rnd(18);
+      const r = draw(pl, 4, 'incomplete');
+      expect(sizes(r)).toEqual([4, 4, 4, 4, 2]);
+      soma += Math.abs(avg(r.teams[4].players) - avg(pl));
+    }
+    expect(soma / N).toBeLessThan(0.3); // antes do ajuste ficava em ~0,68
+  });
+
+  it('times cheios continuam parelhos entre si (soma de níveis)', () => {
+    let soma = 0;
+    const N = 300;
+    for (let k = 0; k < N; k++) {
+      const r = draw(rnd(18), 4, 'incomplete');
+      const full = r.teams.slice(0, 4).map((t) => t.starSum);
+      soma += Math.max(...full) - Math.min(...full);
+    }
+    expect(soma / N).toBeLessThan(1.2);
+  });
+
+  it('sobrou só 1 jogador: quem sobra é sorteado, sem depender do nível', () => {
+    // 13 jogadores, 4 por time → o último time tem 1 jogador. Níveis 1, 2 e 3 em partes iguais.
+    const base = Array.from({ length: 13 }, (_, i) => ({ id: i, name: `J${i}`, position: 'linha', stars: (i % 3) + 1 }));
+    const conta = { 1: 0, 2: 0, 3: 0 };
+    const N = 450;
+    for (let k = 0; k < N; k++) {
+      const r = draw(base, 4, 'incomplete');
+      expect(r.teams[3].players).toHaveLength(1);
+      conta[r.teams[3].players[0].stars] += 1;
+    }
+    [1, 2, 3].forEach((n) => expect(conta[n] / N).toBeGreaterThan(0.15));
+  });
+
+  it('com rng fixo funciona e não perde ninguém', () => {
+    const pl = rnd(18);
+    const plan = planDraw(pl, 4, 'incomplete');
+    const r = balanceTeams(pl, plan.numTeams, 4, 'incomplete', () => 0.5);
+    expect(new Set(allIds(r)).size).toBe(18);
+  });
+
+  it('com goleiros (conta no time) o último time também recebe uma mistura de níveis', () => {
+    let soma = 0;
+    const N = 200;
+    for (let k = 0; k < N; k++) {
+      const pl = rnd(18).map((p, i) => (i < 2 ? { ...p, position: 'goleiro' } : p));
+      const r = draw(pl, 4, 'incomplete');
+      expect(new Set(allIds(r)).size).toBe(18);
+      soma += Math.abs(avg(r.teams[4].players) - avg(pl));
+    }
+    expect(soma / N).toBeLessThan(0.45);
+  });
+});
+
+describe('incompleto: o último time também fica equilibrado', () => {
+  const rnd = (n) => Array.from({ length: n }, (_, i) => ({ id: i, name: `J${i}`, position: 'linha', stars: 1 + Math.floor(Math.random() * 3) }));
+  const media = (t) => t.players.reduce((a, p) => a + p.stars, 0) / t.players.length;
+
+  it('a média do último time fica perto da média geral (18 jogadores, 4 por time)', () => {
+    let dif = 0;
+    const N = 300;
+    for (let k = 0; k < N; k++) {
+      const pl = rnd(18);
+      const plan = planDraw(pl, 4, 'incomplete');
+      const r = balanceTeams(pl, plan.numTeams, 4, 'incomplete');
+      const geral = pl.reduce((a, p) => a + p.stars, 0) / pl.length;
+      dif += Math.abs(media(r.teams[r.teams.length - 1]) - geral);
+    }
+    expect(dif / N).toBeLessThan(0.3); // antes do ajuste ficava em ~0,68
+  });
+
+  it('sobrando só 1 jogador, quem fica é sorteado sem olhar o nível', () => {
+    const vistos = { 1: 0, 2: 0, 3: 0 };
+    const N = 300;
+    for (let k = 0; k < N; k++) {
+      const pl = Array.from({ length: 13 }, (_, i) => ({ id: i, name: `J${i}`, position: 'linha', stars: (i % 3) + 1 }));
+      const r = balanceTeams(pl, 4, 4, 'incomplete');
+      expect(r.teams[3].players).toHaveLength(1);
+      vistos[r.teams[3].players[0].stars] += 1;
+    }
+    // os 3 níveis aparecem com frequência parecida (cada um é ~1/3 da lista)
+    Object.values(vistos).forEach((v) => expect(v).toBeGreaterThan(N * 0.15));
+  });
+
+  it('os times cheios continuam parelhos e nenhum goleiro é trocado de time', () => {
+    for (let k = 0; k < 100; k++) {
+      const pl = rnd(18).map((p, i) => (i < 4 ? { ...p, position: 'goleiro' } : p));
+      const plan = planDraw(pl, 4, 'incomplete');
+      const r = balanceTeams(pl, plan.numTeams, 4, 'incomplete');
+      expect(r.teams.map((t) => t.players.length)).toEqual([4, 4, 4, 4, 2]);
+      const cheios = r.teams.slice(0, 4).map((t) => t.starSum);
+      expect(Math.max(...cheios) - Math.min(...cheios)).toBeLessThanOrEqual(3);
+      r.teams.slice(0, 4).forEach((t) => expect(t.players.filter((p) => p.position === 'goleiro')).toHaveLength(1));
+      expect(new Set([...r.teams.flatMap((t) => t.players), ...r.reserves].map((p) => p.id)).size).toBe(18);
     }
   });
 });

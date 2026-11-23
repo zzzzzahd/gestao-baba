@@ -9,7 +9,7 @@ import { Image as ImageIcon } from 'lucide-react';
 import RewardedAdGate from '../RewardedAdGate';
 import { rewardedExportEnabled } from '../../utils/adEligibility';
 
-export default function ExportTeamsImage({ teams, reserves = [] }) {
+export default function ExportTeamsImage({ teams, reserves = [], goalkeeperQueue = [] }) {
   const cardRef = useRef(null);
   const [gateOpen, setGateOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -70,16 +70,32 @@ export default function ExportTeamsImage({ teams, reserves = [] }) {
             {teams.map((t) => (
               <div key={t.id} style={{ border: '1px solid #333', borderRadius: 12, padding: 14 }}>
                 <p style={{ fontWeight: 900, color: '#00f2ff', margin: '0 0 8px' }}>{t.name}</p>
+                {t.missing > 0 && (
+                  <p style={{ margin: '0 0 6px', fontSize: 12, color: '#facc15' }}>Faltam {t.missing}: completar com suplentes</p>
+                )}
                 {t.players.map((p) => (
                   <p key={p.id} style={{ margin: '3px 0', fontSize: 15 }}>{p.name}{p.position === 'goleiro' ? ' 🧤' : ''}</p>
                 ))}
               </div>
             ))}
           </div>
+          {goalkeeperQueue.length > 0 && (
+            <p style={{ marginTop: 16, fontSize: 14 }}><strong>Goleiros da quadra (fila):</strong> {goalkeeperQueue.map((p) => p.name).join(', ')}</p>
+          )}
           {reserves.length > 0 && (
             <p style={{ marginTop: 16, fontSize: 14 }}><strong>Reservas:</strong> {reserves.map((p) => p.name).join(', ')}</p>
           )}
-          <p style={{ marginTop: 20, fontSize: 11, color: '#777' }}>Sorteado em draftplay.app.br/ferramentas/sorteador</p>
+          {/* Marca e link do site: toda imagem compartilhada divulga o Draft Play */}
+          <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid #222', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <p style={{ margin: 0, fontSize: 24, fontWeight: 900, fontStyle: 'italic', color: '#00f2ff', letterSpacing: 1 }}>DRAFT PLAY</p>
+              <p style={{ margin: '2px 0 0', fontSize: 10, letterSpacing: 4, color: '#00b8c4' }}>BABA MANAGER</p>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <p style={{ margin: 0, fontSize: 14, fontWeight: 800 }}>Sorteio feito no Draft Play</p>
+              <p style={{ margin: '3px 0 0', fontSize: 13, color: '#00f2ff' }}>www.draftplay.app.br/ferramentas/sorteador</p>
+            </div>
+          </div>
         </div>
       </div>
 
