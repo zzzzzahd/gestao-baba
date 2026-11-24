@@ -5,18 +5,19 @@
 // colagem de lista e resultado na própria página (sem anúncio recompensado).
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trash2, Shuffle, Play, Timer, Target, ListOrdered } from 'lucide-react';
+import { Trash2, Shuffle, Play, Timer, Target, ListOrdered, Info, Users, Plus, X } from 'lucide-react';
 import { ToolLayout, Panel, ErrorList, Field, CopyButton, inputCls } from '../../components/tools/ui';
 import ExportTeamsImage from '../../components/tools/ExportTeamsImage';
 import { TOOLS } from '../../content/toolsCatalog';
 import { SITE_URL } from '../../content/guiasSeo';
-import { balanceTeams, planDraw, teamSizes } from '../../utils/teamBalancer';
+import { balanceTeams, planDraw, teamSizes, findImpossibleRestrictions } from '../../utils/teamBalancer';
 import { parseDetailedPlayerList, normalizeName } from '../../utils/parseDetailedPlayerList';
 
 const tool = TOOLS.find((t) => t.slug === 'sorteador');
 // Todo texto copiado e imagem baixada leva a marca e o link: é a divulgação da ferramenta.
 const SHARE_LINE = `Sorteio feito no Draft Play: ${SITE_URL}${tool.path}`;
 const STORAGE_KEY = 'visitor_players_list'; // mesma chave do modo visitante: listas antigas continuam valendo
+const RESTRICTIONS_KEY = 'sorteador_restricoes'; // restrições (juntos/separados), salvas só neste navegador
 const LEVELS = { 1: 'Abaixo da média', 2: 'Na média', 3: 'Acima da média' };
 const MIN_PER_TEAM = 2;
 const MAX_PER_TEAM = 11;
@@ -24,13 +25,25 @@ const MAX_PER_TEAM = 11;
 let idSeq = 0;
 const newId = () => `${Date.now()}-${idSeq++}`;
 
-// Opções em cartões com explicação (mesmo estilo da configuração do sorteio dentro do app).
+// Opções em cartões compactos (só o nome). A explicação de cada uma abre e fecha em "Como funciona".
 function OptionCards({ legend, options, value, onChange }) {
   const baseId = useId();
+  const [open, setOpen] = useState(false);
   return (
-    <fieldset className="space-y-2">
-      <legend className="text-[11px] font-black uppercase tracking-wider opacity-70">{legend}</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
+    <div role="group" aria-labelledby={`${baseId}-legend`} className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <span id={`${baseId}-legend`} className="text-[11px] font-black uppercase tracking-wider opacity-70">{legend}</span>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={`${baseId}-info`}
+          onClick={() => setOpen((o) => !o)}
+          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-bold text-cyan-electric/80 hover:text-cyan-electric"
+        >
+          <Info size={13} aria-hidden="true" /> {open ? 'Fechar explicação' : 'Como funciona'}
+        </button>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
         {options.map((o) => {
           const on = value === o.value;
           return (
@@ -38,18 +51,132 @@ function OptionCards({ legend, options, value, onChange }) {
               key={o.value}
               type="button"
               aria-pressed={on}
-              aria-label={o.title}
-              aria-describedby={`${baseId}-${o.value}`}
               onClick={() => onChange(o.value)}
-              className={`text-left rounded-2xl border p-3 transition-all ${on ? 'border-cyan-electric bg-cyan-electric/10' : 'border-white/10 bg-white/5 hover:border-white/25'}`}
+              className={`min-h-[44px] rounded-xl border px-2 py-2 text-center text-[11px] font-black uppercase tracking-wider leading-tight transition-all ${on ? 'border-cyan-electric bg-cyan-electric/10 text-cyan-electric' : 'border-white/10 bg-white/5 text-white/60 hover:border-white/25'}`}
             >
-              <span className={`block text-[11px] font-black uppercase tracking-wider ${on ? 'text-cyan-electric' : 'text-white/60'}`}>{o.title}</span>
-              <span id={`${baseId}-${o.value}`} className={`mt-1 block text-[11px] leading-snug ${on ? 'text-cyan-electric/80' : 'text-white/40'}`}>{o.desc}</span>
+              {o.title}
             </button>
           );
         })}
       </div>
-    </fieldset>
+      {open && (
+        <dl id={`${baseId}-info`} className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3">
+          {options.map((o) => (
+            <div key={o.value}>
+              <dt className={`text-[11px] font-black uppercase tracking-wider ${value === o.value ? 'text-cyan-electric' : 'text-white/70'}`}>{o.title}</dt>
+              <dd className="mt-0.5 text-[11px] leading-snug opacity-70">{o.desc}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  );
+}
+
+const RESTRICTION_LABEL = { together: 'Juntos', apart: 'Separados' };
+
+// Remove de cada restrição os jogadores que não estão mais na lista e descarta as que ficaram com menos de 2.
+const pruneRestrictions = (restrictions, players) => {
+  const ids = new Set(players.map((p) => p.id));
+  return restrictions
+    .map((r) => ({ ...r, playerIds: r.playerIds.filter((id) => ids.has(id)) }))
+    .filter((r) => r.playerIds.length >= 2);
+};
+
+// "Juntos" = mesmo time; "Separados" = nunca no mesmo time. Salvo só no navegador.
+function RestrictionsPanel({ players, restrictions, issues, onAdd, onRemove }) {
+  const [open, setOpen] = useState(false);
+  const [type, setType] = useState('together');
+  const [selected, setSelected] = useState([]);
+  const nameOf = (id) => players.find((p) => p.id === id)?.name ?? '';
+  const toggle = (id) => setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const submit = () => {
+    if (selected.length < 2) return;
+    onAdd({ id: newId(), type, playerIds: selected });
+    setSelected([]);
+    setOpen(false);
+  };
+  return (
+    <section aria-labelledby="restricoes" className="card-glass rounded-2xl border border-border-mid p-5 space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="restricoes" className="flex items-center gap-2 text-base font-black"><Users size={16} className="text-cyan-electric" aria-hidden="true" /> Restrições (opcional)</h2>
+          <p className="mt-0.5 text-[11px] opacity-60">Defina quem deve cair no mesmo time e quem nunca pode cair junto.</p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => { setOpen((o) => !o); setSelected([]); }}
+          className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-cyan-electric/40 bg-cyan-electric/10 px-3 py-2 text-[11px] font-black uppercase tracking-wider text-cyan-electric"
+        >
+          {open ? <><X size={12} aria-hidden="true" /> Cancelar</> : <><Plus size={12} aria-hidden="true" /> Nova</>}
+        </button>
+      </div>
+
+      {open && (
+        <div className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-3">
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Tipo de restrição">
+            {Object.entries(RESTRICTION_LABEL).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={type === v}
+                onClick={() => setType(v)}
+                className={`min-h-[44px] rounded-xl border px-2 py-2 text-[11px] font-black uppercase tracking-wider ${type === v ? 'border-cyan-electric bg-cyan-electric/10 text-cyan-electric' : 'border-white/10 bg-white/5 text-white/60'}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] opacity-70">{type === 'together' ? 'Os jogadores marcados ficam sempre no mesmo time.' : 'Os jogadores marcados nunca ficam no mesmo time.'}</p>
+          <ul className="grid max-h-56 gap-1 overflow-y-auto sm:grid-cols-2" aria-label="Jogadores da restrição">
+            {players.map((p) => (
+              <li key={p.id}>
+                <label className="flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-white/5 bg-black/30 px-3 py-2 text-sm">
+                  <input type="checkbox" checked={selected.includes(p.id)} onChange={() => toggle(p.id)} />
+                  <span className="min-w-0 truncate">{p.name}{p.position === 'goleiro' ? ' (goleiro)' : ''}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={submit}
+            disabled={selected.length < 2}
+            className="w-full rounded-xl py-3 text-[11px] font-black uppercase tracking-widest text-black disabled:opacity-40"
+            style={{ background: 'linear-gradient(135deg, #00f2ff, #0066ff)' }}
+          >
+            Adicionar restrição
+          </button>
+          {selected.length < 2 && <p className="text-[11px] opacity-50">Marque pelo menos 2 jogadores.</p>}
+        </div>
+      )}
+
+      {restrictions.length > 0 ? (
+        <ul className="space-y-2">
+          {restrictions.map((r) => {
+            const issue = issues.find((i) => i.id === r.id);
+            const nomes = r.playerIds.map(nameOf).join(', ');
+            return (
+              <li key={r.id} className="rounded-xl border border-white/5 bg-white/5 p-3">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="min-w-0 text-sm">
+                    <span className={`mr-2 rounded-md px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${r.type === 'together' ? 'bg-cyan-electric/15 text-cyan-electric' : 'bg-orange-400/15 text-orange-300'}`}>{RESTRICTION_LABEL[r.type]}</span>
+                    {nomes}
+                  </p>
+                  <button type="button" aria-label={`Remover restrição ${RESTRICTION_LABEL[r.type]}: ${nomes}`} onClick={() => onRemove(r.id)} className="shrink-0 p-1 text-red-400">
+                    <Trash2 size={14} aria-hidden="true" />
+                  </button>
+                </div>
+                {issue && <p className="mt-1.5 text-[11px] text-yellow-300">{issue.reason}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        !open && <p className="text-[11px] opacity-50">Nenhuma restrição. O sorteio fica livre.</p>
+      )}
+    </section>
   );
 }
 
@@ -65,6 +192,7 @@ export default function SorteadorTimes() {
   const [perTeamText, setPerTeamText] = useState('5'); // texto digitado (permite apagar/digitar livremente)
   const [leftover, setLeftover] = useState('reserve'); // reserve | incomplete | substitute
   const [gkMode, setGkMode] = useState('fixed'); // fixed (conta no time) | separate (vaga à parte) | court (fila da quadra)
+  const [restrictions, setRestrictions] = useState([]); // [{ id, type: 'together'|'apart', playerIds }]
   const [result, setResult] = useState(null);
   const [formError, setFormError] = useState('');
   const [importInfo, setImportInfo] = useState(null); // { text, warnings } após importar uma lista
@@ -81,17 +209,37 @@ export default function SorteadorTimes() {
         })));
       }
     } catch { /* lista corrompida: começa vazia */ }
+    try {
+      const savedR = JSON.parse(localStorage.getItem(RESTRICTIONS_KEY) || '[]');
+      if (Array.isArray(savedR)) {
+        setRestrictions(savedR.filter((r) => r && (r.type === 'together' || r.type === 'apart') && Array.isArray(r.playerIds)).map((r) => ({ id: r.id ?? newId(), type: r.type, playerIds: r.playerIds })));
+      }
+    } catch { /* restrições corrompidas: começa sem */ }
     setLoaded(true);
   }, []);
   useEffect(() => {
     if (!loaded) return;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(players)); } catch { /* storage cheio */ }
   }, [players, loaded]);
+  useEffect(() => {
+    if (!loaded) return;
+    try { localStorage.setItem(RESTRICTIONS_KEY, JSON.stringify(restrictions)); } catch { /* storage cheio */ }
+  }, [restrictions, loaded]);
+  // Jogador removido da lista sai das restrições (e a restrição some se sobrar menos de 2).
+  useEffect(() => {
+    if (!loaded) return;
+    setRestrictions((prev) => {
+      const next = pruneRestrictions(prev, players);
+      return JSON.stringify(next) === JSON.stringify(prev) ? prev : next;
+    });
+  }, [players, loaded]);
 
   const plan = useMemo(() => planDraw(players, perTeam, leftover, gkMode), [players, perTeam, leftover, gkMode]);
   const need = plan.minPool;
   const numTeams = plan.numTeams;
   const lineOnly = plan.resolved !== 'fixed'; // goleiros fora da conta de jogadores por time
+  const teamSize = perTeam + (gkMode === 'separate' ? 1 : 0);
+  const restrictionWarnings = useMemo(() => findImpossibleRestrictions(restrictions, numTeams, teamSize), [restrictions, numTeams, teamSize]);
   const allEqualLevels = players.length > 0 && players.every((p) => p.stars === players[0].stars);
 
   // Compara sem diferenciar maiúsculas e acentos (João = joao), igual à importação.
@@ -196,7 +344,7 @@ export default function SorteadorTimes() {
 
   const draw = () => {
     if (errors.length) return;
-    const r = balanceTeams(players, numTeams, perTeam, leftover, Math.random, gkMode);
+    const r = balanceTeams(players, numTeams, perTeam, leftover, Math.random, gkMode, restrictions);
     setResult(r);
     setTimeout(() => resultRef.current?.focus(), 0);
   };
@@ -229,6 +377,7 @@ export default function SorteadorTimes() {
         'Copie os times para mandar no grupo ou clique em "Começar a partida" para abrir o placar com cronômetro e fila de times.',
       ]}
       premises={[
+        'Restrições: "Juntos" mantém os jogadores marcados no mesmo time e "Separados" impede que caiam no mesmo time. O sorteio repete até cumprir todas, sem perder o equilíbrio por nível; se alguma for impossível (por exemplo, separar mais jogadores do que há times), avisa qual.',
         'Goleiros são distribuídos primeiro, um por time. Em "Conta no time", o goleiro é 1 dos jogadores por time e os que sobram jogam na linha. Em "Vaga à parte", ele não entra na conta (time = jogadores de linha + 1 goleiro) e os que sobram ficam na reserva. Em "Fila da quadra", o goleiro só fica fixo no time se houver exatamente 1 por time; senão os goleiros formam uma fila da quadra, fora dos times.',
         'Os demais jogadores são ordenados por nível e distribuídos em serpentina (A B C D, D C B A, A B C D…), para que cada time receba craques, medianos e iniciantes em proporção parecida. Dentro do mesmo nível, a ordem é aleatória.',
         'Com "Reserva", todos os times têm o mesmo tamanho e quem sobra fica na reserva. Com "Incompleto", os times fecham com o número escolhido e só o último fica com menos jogadores; o sorteio avisa quantos suplentes faltam para completá-lo. Esse último time recebe uma mistura de todos os níveis (a média dele fica parecida com a dos outros) e, se sobrar só 1 jogador, ele é escolhido ao acaso, sem olhar o nível. Com "Dividir a falta", todos jogam e a falta é dividida entre os times.',
@@ -338,7 +487,7 @@ export default function SorteadorTimes() {
         <section aria-labelledby="lista" className="card-glass rounded-2xl border border-border-mid p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 id="lista" className="text-base font-black">Jogadores ({players.length})</h2>
-            <button type="button" onClick={() => { setPlayers([]); setResult(null); setImportInfo(null); }} className="flex items-center gap-1 text-[11px] font-black text-red-400 uppercase tracking-wider">
+            <button type="button" onClick={() => { setPlayers([]); setRestrictions([]); setResult(null); setImportInfo(null); }} className="flex items-center gap-1 text-[11px] font-black text-red-400 uppercase tracking-wider">
               <Trash2 size={12} aria-hidden="true" /> Limpar tudo
             </button>
           </div>
@@ -374,6 +523,16 @@ export default function SorteadorTimes() {
         </section>
       )}
 
+      {players.length >= 2 && (
+        <RestrictionsPanel
+          players={players}
+          restrictions={restrictions}
+          issues={restrictionWarnings}
+          onAdd={(r) => { setRestrictions((prev) => [...prev, r]); setResult(null); }}
+          onRemove={(id) => { setRestrictions((prev) => prev.filter((r) => r.id !== id)); setResult(null); }}
+        />
+      )}
+
       {players.length > 0 && <ErrorList errors={errors} />}
 
       {players.length > 0 && (
@@ -392,6 +551,18 @@ export default function SorteadorTimes() {
       {result && (
         <section ref={resultRef} tabIndex={-1} aria-live="polite" aria-labelledby="times" className="space-y-4 outline-none">
           <h2 id="times" className="text-base font-black">Times sorteados</h2>
+          {restrictions.length > 0 && (result.restrictionIssues.length === 0 ? (
+            <p role="status" className="text-[11px] text-cyan-electric">Todas as restrições foram respeitadas.</p>
+          ) : (
+            <div role="status" className="rounded-xl border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-xs text-yellow-300">
+              <p className="font-bold">Não foi possível cumprir {result.restrictionIssues.length === 1 ? 'esta restrição' : 'estas restrições'}:</p>
+              <ul className="mt-1 list-disc pl-4">
+                {result.restrictionIssues.map((i) => (
+                  <li key={i.id}>{RESTRICTION_LABEL[i.type]}: {i.playerIds.map((id) => players.find((p) => p.id === id)?.name).filter(Boolean).join(', ')}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div className="grid sm:grid-cols-2 gap-3">
             {result.teams.map((t) => (
               <div key={t.id} className="card-glass rounded-xl border border-border-mid p-4">

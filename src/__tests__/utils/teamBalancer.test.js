@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { balanceTeams, teamCount, parsePlayerList, planDraw, teamSizes } from '../../utils/teamBalancer';
+import { balanceTeams, teamCount, parsePlayerList, planDraw, teamSizes, findImpossibleRestrictions } from '../../utils/teamBalancer';
 
 const mk = (n, gk = 0) => Array.from({ length: n }, (_, i) => ({
   id: i, name: `J${i}`, position: i < gk ? 'goleiro' : 'linha', stars: (i % 3) + 1,
@@ -262,5 +262,123 @@ describe('incompleto: o último time também fica equilibrado', () => {
       r.teams.slice(0, 4).forEach((t) => expect(t.players.filter((p) => p.position === 'goleiro')).toHaveLength(1));
       expect(new Set([...r.teams.flatMap((t) => t.players), ...r.reserves].map((p) => p.id)).size).toBe(18);
     }
+  });
+});
+
+describe('restrições: juntos e separados', () => {
+  const lv2 = (n, gks = 0) => Array.from({ length: n }, (_, i) => ({ id: i, name: `J${i}`, position: i < gks ? 'goleiro' : 'linha', stars: 2 }));
+  const run = (players, per, left, restrictions, gk = 'fixed') => {
+    const plan = planDraw(players, per, left, gk);
+    return balanceTeams(players, plan.numTeams, per, left, Math.random, gk, restrictions);
+  };
+  const teamIdx = (r, id) => r.teams.findIndex((t) => t.players.some((p) => p.id === id));
+  const apart = (ids, id = 'a') => ({ id, type: 'apart', playerIds: ids });
+  const together = (ids, id = 't') => ({ id, type: 'together', playerIds: ids });
+
+  it('separados: um trio nunca cai no mesmo time (500 sorteios) e o sorteio continua variando', () => {
+    const vistos = new Set();
+    for (let k = 0; k < 500; k++) {
+      const r = run(lv2(16), 4, 'reserve', [apart([5, 6, 7])]);
+      const t = [5, 6, 7].map((id) => teamIdx(r, id));
+      expect(new Set(t).size).toBe(3);
+      expect(r.restrictionIssues).toEqual([]);
+      vistos.add(r.teams.map((x) => x.players.map((p) => p.id).sort((a, b) => a - b).join(',')).join('|'));
+    }
+    expect(vistos.size).toBeGreaterThan(200); // não ficou repetindo o mesmo sorteio
+  });
+
+  it('juntos: dupla e trio sempre no mesmo time (500 sorteios)', () => {
+    for (let k = 0; k < 500; k++) {
+      const r = run(lv2(16), 4, 'reserve', [together([0, 1], 't1'), together([8, 9, 10], 't2')]);
+      expect(teamIdx(r, 0)).toBe(teamIdx(r, 1));
+      expect(new Set([8, 9, 10].map((id) => teamIdx(r, id))).size).toBe(1);
+      expect(r.restrictionIssues).toEqual([]);
+    }
+  });
+
+  it('juntos com 2 jogadores de nível alto: cumpre a regra mesmo contra a serpentina e mantém tudo equilibrado', () => {
+    const players = lv2(16).map((p) => (p.id < 2 ? { ...p, stars: 3 } : p.id > 11 ? { ...p, stars: 1 } : p));
+    for (let k = 0; k < 100; k++) {
+      const r = run(players, 4, 'reserve', [together([0, 1])]);
+      expect(teamIdx(r, 0)).toBe(teamIdx(r, 1));
+      expect(r.restrictionIssues).toEqual([]);
+      const sums = r.teams.map((t) => t.starSum);
+      expect(Math.max(...sums) - Math.min(...sums)).toBeLessThanOrEqual(3);
+      expect(new Set(allIds(r)).size).toBe(16);
+    }
+  });
+
+  it('funciona junto com o modo incompleto e com a reserva', () => {
+    for (let k = 0; k < 200; k++) {
+      const r = run(lv2(18), 4, 'incomplete', [apart([0, 1, 2], 'x'), together([3, 4], 'y')]);
+      expect(r.teams.map((t) => t.players.length)).toEqual([4, 4, 4, 4, 2]);
+      expect(new Set([0, 1, 2].map((id) => teamIdx(r, id))).size).toBe(3);
+      expect(teamIdx(r, 3)).toBe(teamIdx(r, 4));
+      expect(new Set(allIds(r)).size).toBe(18);
+    }
+  });
+
+  it('goleiros: dois goleiros "separados" e goleiro "junto" com jogador de linha', () => {
+    for (let k = 0; k < 200; k++) {
+      const r = run(lv2(14, 2), 7, 'reserve', [together([0, 5], 't')]);
+      expect(teamIdx(r, 0)).toBe(teamIdx(r, 5));
+      r.teams.forEach((t) => expect(t.players.filter((p) => p.position === 'goleiro')).toHaveLength(1));
+    }
+  });
+
+  it('impossível: 5 separados com só 4 times → avisa, não perde ninguém e cumpre o resto', () => {
+    const r = run(lv2(16), 4, 'reserve', [apart([0, 1, 2, 3, 4], 'imp'), apart([10, 11], 'ok')]);
+    expect(r.restrictionIssues.map((i) => i.id)).toEqual(['imp']);
+    expect(teamIdx(r, 10)).not.toBe(teamIdx(r, 11));
+    expect(new Set(allIds(r)).size).toBe(16);
+  });
+
+  it('contradição: os mesmos 2 jogadores "juntos" e "separados" → pelo menos uma é apontada', () => {
+    const r = run(lv2(16), 4, 'reserve', [together([0, 1], 't'), apart([0, 1], 'a')]);
+    expect(r.restrictionIssues.length).toBeGreaterThanOrEqual(1);
+    expect(new Set(allIds(r)).size).toBe(16);
+  });
+
+  it('ids que não estão mais na lista são ignorados', () => {
+    const r = run(lv2(16), 4, 'reserve', [apart([0, 999], 'x'), together([998, 999], 'y')]);
+    expect(r.restrictionIssues).toEqual([]);
+    expect(new Set(allIds(r)).size).toBe(16);
+  });
+
+  it('sem restrições: mesmo resultado de antes e lista de problemas vazia', () => {
+    const r = run(lv2(16), 4, 'reserve', []);
+    expect(r.restrictionIssues).toEqual([]);
+    expect(r.teams.map((t) => t.players.length)).toEqual([4, 4, 4, 4]);
+  });
+
+  it('varredura: com restrições aleatórias ninguém some nem se repete', () => {
+    for (const left of ['reserve', 'incomplete', 'substitute']) {
+      for (let n = 10; n <= 20; n += 2) {
+        for (let k = 0; k < 20; k++) {
+          const players = lv2(n, 2).map((p) => ({ ...p, stars: 1 + (p.id % 3) }));
+          const ids = players.map((p) => p.id).sort(() => Math.random() - 0.5);
+          const rules = [apart(ids.slice(0, 3), 'a'), together(ids.slice(3, 5), 't')];
+          const r = run(players, 4, left, rules);
+          expect(new Set(allIds(r)).size, `${left}/n=${n}`).toBe(n);
+        }
+      }
+    }
+  });
+});
+
+describe('findImpossibleRestrictions', () => {
+  const apart = (ids, id) => ({ id, type: 'apart', playerIds: ids });
+  const together = (ids, id) => ({ id, type: 'together', playerIds: ids });
+  it('separados demais para o número de times', () => {
+    expect(findImpossibleRestrictions([apart([1, 2, 3, 4, 5], 'a')], 4, 4).map((i) => i.id)).toEqual(['a']);
+    expect(findImpossibleRestrictions([apart([1, 2, 3, 4], 'a')], 4, 4)).toEqual([]);
+  });
+  it('juntos demais para o tamanho do time (somando grupos que se encontram)', () => {
+    expect(findImpossibleRestrictions([together([1, 2, 3], 't1'), together([3, 4, 5], 't2')], 4, 4).map((i) => i.id)).toEqual(['t1', 't2']);
+    expect(findImpossibleRestrictions([together([1, 2, 3], 't1')], 4, 4)).toEqual([]);
+  });
+  it('contradição entre juntos e separados', () => {
+    const r = findImpossibleRestrictions([together([1, 2], 't'), apart([1, 2, 3], 'a')], 4, 4);
+    expect(r.map((i) => i.id)).toEqual(['a']);
   });
 });

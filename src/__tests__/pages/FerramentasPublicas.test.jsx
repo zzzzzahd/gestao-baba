@@ -336,12 +336,24 @@ describe('Sorteador — sobra de jogadores e goleiro', () => {
     expect(document.body.textContent).toMatch(/www\.draftplay\.app\.br\/ferramentas\/sorteador/);
   });
 
-  it('as opções aparecem como cartões com explicação', () => {
+  it('as opções mostram só o nome e a explicação abre e fecha em "Como funciona"', () => {
     preparar(lista(10), 5);
-    expect(screen.getByText(/a falta fica concentrada em 1 time/i)).toBeInTheDocument();
-    expect(screen.getByText(/Goleiro nunca entra na conta de linha/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Reserva' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Conta no time' })).toHaveAttribute('aria-pressed', 'true');
+    // explicação escondida de início
+    expect(screen.queryByText(/a falta fica concentrada em 1 time/i)).toBeNull();
+    const [suplentes, goleiro] = screen.getAllByRole('button', { name: 'Como funciona' });
+    expect(suplentes).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(suplentes);
+    expect(screen.getByText(/a falta fica concentrada em 1 time/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fechar explicação' })).toHaveAttribute('aria-expanded', 'true');
+    // o outro grupo continua fechado até ser aberto
+    expect(screen.queryByText(/Goleiro nunca entra na conta de linha/i)).toBeNull();
+    fireEvent.click(goleiro);
+    expect(screen.getByText(/Goleiro nunca entra na conta de linha/i)).toBeInTheDocument();
+    // fecha de novo
+    fireEvent.click(screen.getAllByRole('button', { name: 'Fechar explicação' })[0]);
+    expect(screen.queryByText(/a falta fica concentrada em 1 time/i)).toBeNull();
   });
 
   it('dividir a falta mantém o jeito antigo: 13 jogadores → 4 + 3 + 3 + 3', () => {
@@ -379,5 +391,101 @@ describe('Sorteador — sobra de jogadores e goleiro', () => {
     expect(screen.getByRole('alert').textContent).toMatch(/pelo menos 8 jogadores/i);
     fireEvent.click(screen.getByRole('button', { name: 'Incompleto' }));
     expect(screen.queryByRole('alert')).toBeNull();
+  });
+});
+
+describe('Sorteador — restrições (juntos e separados)', () => {
+  const lista = (n) => Array.from({ length: n }, (_, i) => `Jogador${String(i + 1).padStart(2, '0')}`).join('\n');
+  const preparar = (n, porTime) => {
+    localStorage.clear();
+    const view = wrap(<SorteadorTimes />);
+    type('Jogadores por time', String(porTime));
+    type(/Ou cole uma lista/i, lista(n));
+    fireEvent.click(screen.getByRole('button', { name: 'Importar lista' }));
+    return view;
+  };
+  const sortear = () => fireEvent.click(screen.getByRole('button', { name: /Sortear times|Sortear de novo/i }));
+  const times = () => {
+    const sec = screen.getByLabelText('Times sorteados', { selector: 'section' });
+    return within(sec).getAllByRole('heading', { level: 3 }).map((h) => within(h.closest('div')).getAllByRole('listitem').map((li) => li.textContent));
+  };
+  const timeDe = (nome) => times().findIndex((t) => t.includes(nome));
+  const novaRestricao = (tipo, nomes) => {
+    fireEvent.click(screen.getByRole('button', { name: /Nova/ }));
+    fireEvent.click(screen.getByRole('button', { name: tipo }));
+    const grupo = screen.getByRole('list', { name: 'Jogadores da restrição' });
+    nomes.forEach((n) => fireEvent.click(within(grupo).getByLabelText(n)));
+    fireEvent.click(screen.getByRole('button', { name: 'Adicionar restrição' }));
+  };
+
+  it('só deixa adicionar com pelo menos 2 jogadores marcados', () => {
+    preparar(8, 4);
+    fireEvent.click(screen.getByRole('button', { name: /Nova/ }));
+    const adicionar = screen.getByRole('button', { name: 'Adicionar restrição' });
+    expect(adicionar).toBeDisabled();
+    const grupo = screen.getByRole('list', { name: 'Jogadores da restrição' });
+    fireEvent.click(within(grupo).getByLabelText('Jogador01'));
+    expect(adicionar).toBeDisabled();
+    fireEvent.click(within(grupo).getByLabelText('Jogador02'));
+    expect(adicionar).toBeEnabled();
+  });
+
+  it('separados: o trio nunca cai no mesmo time em vários sorteios', () => {
+    preparar(12, 4);
+    novaRestricao('Separados', ['Jogador01', 'Jogador02', 'Jogador03']);
+    expect(screen.getByText(/Separados/, { selector: 'span' })).toBeInTheDocument();
+    sortear();
+    for (let i = 0; i < 25; i++) {
+      const idx = ['Jogador01', 'Jogador02', 'Jogador03'].map(timeDe);
+      expect(new Set(idx).size).toBe(3);
+      sortear();
+    }
+    expect(screen.getByText('Todas as restrições foram respeitadas.')).toBeInTheDocument();
+  });
+
+  it('juntos: a dupla sempre cai no mesmo time', () => {
+    preparar(12, 4);
+    novaRestricao('Juntos', ['Jogador05', 'Jogador06']);
+    sortear();
+    for (let i = 0; i < 25; i++) {
+      expect(timeDe('Jogador05')).toBe(timeDe('Jogador06'));
+      sortear();
+    }
+  });
+
+  it('as restrições ficam salvas no navegador e voltam ao recarregar', () => {
+    const { unmount } = preparar(8, 4);
+    novaRestricao('Separados', ['Jogador01', 'Jogador02']);
+    expect(JSON.parse(localStorage.getItem('sorteador_restricoes'))).toHaveLength(1);
+    unmount();
+    wrap(<SorteadorTimes />);
+    expect(screen.getByRole('button', { name: /Remover restrição Separados: Jogador01, Jogador02/ })).toBeInTheDocument();
+  });
+
+  it('remover um jogador tira ele das restrições e apaga a restrição que ficar com menos de 2', () => {
+    preparar(8, 4);
+    novaRestricao('Juntos', ['Jogador01', 'Jogador02']);
+    fireEvent.click(screen.getByRole('button', { name: 'Remover Jogador02' }));
+    expect(screen.queryByRole('button', { name: /Remover restrição/ })).toBeNull();
+    expect(screen.getByText(/Nenhuma restrição/)).toBeInTheDocument();
+  });
+
+  it('remover a restrição pelo botão e "Limpar tudo" limpam a lista', () => {
+    preparar(8, 4);
+    novaRestricao('Separados', ['Jogador01', 'Jogador02']);
+    fireEvent.click(screen.getByRole('button', { name: /Remover restrição/ }));
+    expect(screen.getByText(/Nenhuma restrição/)).toBeInTheDocument();
+    novaRestricao('Juntos', ['Jogador03', 'Jogador04']);
+    fireEvent.click(screen.getByRole('button', { name: /Limpar tudo/ }));
+    expect(JSON.parse(localStorage.getItem('sorteador_restricoes'))).toEqual([]);
+  });
+
+  it('avisa quando a restrição é impossível (5 separados com 3 times) e depois do sorteio', () => {
+    preparar(12, 4);
+    novaRestricao('Separados', ['Jogador01', 'Jogador02', 'Jogador03', 'Jogador04', 'Jogador05']);
+    expect(screen.getByText(/Só há 3 times: no máximo 3 jogadores podem ficar separados/)).toBeInTheDocument();
+    sortear();
+    expect(screen.getByText(/Não foi possível cumprir esta restrição/)).toBeInTheDocument();
+    expect(times().flat()).toHaveLength(12); // ninguém some
   });
 });

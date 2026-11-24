@@ -133,7 +133,7 @@ function improveFullTeams(teams) {
  * @returns {{teams: Array, reserves: Array, goalkeeperQueue: Array}}
  *   Cada time traz `target` (tamanho ideal) e `missing` (quantos faltam para completar).
  */
-export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy = 'reserve', rng = Math.random, gkMode = GK_MODES.FIXED) {
+function balanceOnce(players, numTeams, playersPerTeam, leftoverStrategy = 'reserve', rng = Math.random, gkMode = GK_MODES.FIXED) {
   const plan = planDraw(players, playersPerTeam, leftoverStrategy, gkMode);
   const mode = plan.resolved; // 'fixed' | 'separate' | 'queue'
 
@@ -213,6 +213,164 @@ export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy
 
   teams.forEach((t) => { t.missing = Math.max(0, t.target - t.players.length); });
   return { teams, reserves, goalkeeperQueue };
+}
+
+// ---------------------------------------------------------------------------
+// Restrições: jogadores "juntos" (mesmo time) e "separados" (nunca no mesmo time)
+// ---------------------------------------------------------------------------
+
+const MAX_TRIES = 300;
+const REPAIR_STARTS = 12;
+
+/** Mapa id -> índice do time (-1 = fora dos times: reserva ou fila de goleiros). */
+function placeMap(res) {
+  const where = new Map();
+  res.teams.forEach((t, i) => t.players.forEach((p) => where.set(p.id, i)));
+  [...res.reserves, ...res.goalkeeperQueue].forEach((p) => where.set(p.id, -1));
+  return where;
+}
+
+/**
+ * Gravidade da violação de uma regra (0 = cumprida).
+ *   together: quantos membros estão fora do lugar onde está a maioria do grupo.
+ *   apart: quantos pares de membros caíram no mesmo time (fora dos times não conta).
+ */
+function severity(rule, where) {
+  const places = rule.playerIds.map((id) => where.get(id));
+  if (rule.type === 'together') {
+    const freq = new Map();
+    places.forEach((pl) => freq.set(pl, (freq.get(pl) || 0) + 1));
+    return places.length - Math.max(...freq.values());
+  }
+  let pairs = 0;
+  for (let a = 0; a < places.length; a++) {
+    for (let b = a + 1; b < places.length; b++) if (places[a] >= 0 && places[a] === places[b]) pairs++;
+  }
+  return pairs;
+}
+
+const totalSeverity = (res, rules) => {
+  const where = placeMap(res);
+  return rules.reduce((n, r) => n + severity(r, where), 0);
+};
+
+const recalcSums = (res) => res.teams.forEach((t) => { t.starSum = t.players.reduce((a, p) => a + p.stars, 0); });
+
+/** Desequilíbrio: soma dos quadrados da diferença entre a média de cada time e a média geral. */
+function imbalance(res) {
+  const all = res.teams.flatMap((t) => t.players);
+  if (!all.length) return 0;
+  const mean = all.reduce((a, p) => a + p.stars, 0) / all.length;
+  return res.teams.reduce((acc, t) => {
+    if (!t.players.length) return acc;
+    const avg = t.players.reduce((a, p) => a + p.stars, 0) / t.players.length;
+    return acc + (avg - mean) ** 2;
+  }, 0);
+}
+
+/**
+ * Quando nenhuma tentativa cumpriu tudo: troca jogadores da MESMA posição (entre times ou com a
+ * reserva) enquanto a troca diminuir as violações, escolhendo a que menos estraga o equilíbrio.
+ */
+function repair(res, rules) {
+  const cost = () => { recalcSums(res); return totalSeverity(res, rules) * 1000 + imbalance(res); };
+  let current = cost();
+  for (let iter = 0; iter < 300 && totalSeverity(res, rules) > 0; iter++) {
+    const boxes = [...res.teams.map((t) => t.players), res.reserves];
+    let best = null;
+    let bestCost = current;
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        for (let a = 0; a < boxes[i].length; a++) {
+          for (let b = 0; b < boxes[j].length; b++) {
+            const pa = boxes[i][a];
+            const pb = boxes[j][b];
+            if (pa.position !== pb.position) continue;
+            boxes[i][a] = pb; boxes[j][b] = pa;
+            const c = cost();
+            boxes[i][a] = pa; boxes[j][b] = pb;
+            if (c < bestCost - 1e-9) { best = [i, a, j, b]; bestCost = c; }
+          }
+        }
+      }
+    }
+    if (!best) break;
+    const [i, a, j, b] = best;
+    [boxes[i][a], boxes[j][b]] = [boxes[j][b], boxes[i][a]];
+    current = cost();
+  }
+  recalcSums(res);
+}
+
+/**
+ * Sorteia respeitando restrições. `restrictions`: [{ id, type: 'together'|'apart', playerIds: [...] }].
+ * Estratégia: repete o sorteio equilibrado (até MAX_TRIES vezes) e fica com o primeiro que cumpre tudo;
+ * se nenhum cumprir, ajusta o melhor com trocas. Devolve também `restrictionIssues` com as regras
+ * que não foi possível cumprir (lista vazia quando tudo foi respeitado).
+ */
+export function balanceTeams(players, numTeams, playersPerTeam, leftoverStrategy = 'reserve', rng = Math.random, gkMode = GK_MODES.FIXED, restrictions = []) {
+  const present = new Set(players.map((p) => p.id));
+  const rules = (restrictions || [])
+    .map((r) => ({ ...r, playerIds: (r.playerIds || []).filter((id) => present.has(id)) }))
+    .filter((r) => (r.type === 'together' || r.type === 'apart') && r.playerIds.length >= 2);
+
+  if (!rules.length) return { ...balanceOnce(players, numTeams, playersPerTeam, leftoverStrategy, rng, gkMode), restrictionIssues: [] };
+
+  // Fase 1: sorteios equilibrados repetidos; fica com o primeiro que cumpre tudo (resultado "puro", sem trocas).
+  let best = null;
+  let bestKey = [Infinity, Infinity];
+  const consider = (r) => {
+    const key = [totalSeverity(r, rules), imbalance(r)];
+    if (key[0] < bestKey[0] || (key[0] === bestKey[0] && key[1] < bestKey[1])) { best = r; bestKey = key; }
+    return key[0] === 0;
+  };
+  for (let k = 0; k < MAX_TRIES; k++) {
+    if (consider(balanceOnce(players, numTeams, playersPerTeam, leftoverStrategy, rng, gkMode))) break;
+  }
+  // Fase 2: se nada cumpriu, ajusta com trocas a partir de sorteios novos (uma troca isolada pode
+  // travar num "beco sem saída"; recomeçar de outro sorteio resolve quase sempre).
+  for (let k = 0; k < REPAIR_STARTS && bestKey[0] > 0; k++) {
+    const r = balanceOnce(players, numTeams, playersPerTeam, leftoverStrategy, rng, gkMode);
+    repair(r, rules);
+    consider(r);
+  }
+
+  const where = placeMap(best);
+  const restrictionIssues = rules.filter((r) => severity(r, where) > 0).map((r) => ({ id: r.id, type: r.type, playerIds: r.playerIds }));
+  return { ...best, restrictionIssues };
+}
+
+/**
+ * Avisos que dá para dar ANTES de sortear (regras impossíveis por construção):
+ *  - "separados" com mais jogadores do que times;
+ *  - grupo "juntos" (já somando grupos que se encontram) maior que o time;
+ *  - jogadores que estão "juntos" numa regra e "separados" em outra.
+ * Devolve [{ id, reason }].
+ */
+export function findImpossibleRestrictions(restrictions, numTeams, teamSize) {
+  const rules = (restrictions || []).filter((r) => r.playerIds?.length >= 2);
+  const parent = new Map();
+  const find = (x) => { if (!parent.has(x)) parent.set(x, x); let p = parent.get(x); while (p !== parent.get(p)) p = parent.get(p); parent.set(x, p); return p; };
+  const union = (a, b) => parent.set(find(a), find(b));
+  rules.filter((r) => r.type === 'together').forEach((r) => r.playerIds.slice(1).forEach((id) => union(r.playerIds[0], id)));
+  const compSize = new Map();
+  [...parent.keys()].forEach((id) => compSize.set(find(id), (compSize.get(find(id)) || 0) + 1));
+
+  const issues = [];
+  rules.forEach((r) => {
+    if (r.type === 'apart') {
+      if (r.playerIds.length > numTeams) {
+        issues.push({ id: r.id, reason: `Só há ${numTeams} times: no máximo ${numTeams} jogadores podem ficar separados.` });
+        return;
+      }
+      const roots = r.playerIds.map(find);
+      if (new Set(roots).size < roots.length) issues.push({ id: r.id, reason: 'Alguns desses jogadores estão "juntos" em outra restrição.' });
+    } else {
+      const size = compSize.get(find(r.playerIds[0])) || r.playerIds.length;
+      if (size > teamSize) issues.push({ id: r.id, reason: `Juntos (com as outras restrições) são ${size} jogadores, mas o time tem ${teamSize}.` });
+    }
+  });
+  return issues;
 }
 
 /** Número de times possível para uma lista de jogadores. */
