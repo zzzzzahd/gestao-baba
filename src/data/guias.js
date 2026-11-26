@@ -63,7 +63,7 @@ export const GUIAS = [
       {
         h2: "Passo 4: o que fazer quando sobra (ou falta) gente",
         p: [
-          "Raramente o número de jogadores fecha certinho. Com 17 jogadores de linha e cinco por time, por exemplo, dá para formar três times de cinco e sobram dois. Antes de sortear, o grupo precisa decidir o que fazer com essa sobra, e manter a regra de uma semana para outra. Há três saídas comuns.",
+          "Raramente o número de jogadores fecha certinho. Com 17 jogadores de linha e cinco por time, por exemplo, dá para formar três times de cinco e sobram dois. Antes de sortear, o grupo precisa decidir o que fazer com essa sobra, e manter a regra de uma semana para outra. O guia sobre [regras de goleiro e reserva](/guias/regras-de-goleiro-e-reserva-no-baba) aprofunda o assunto. Há três saídas comuns.",
         ],
         ul: [
           "Reserva: os times ficam fechados com cinco, e quem sobrar aguarda como reserva, entrando quando alguém faltar, atrasar ou se machucar. É o mais justo em campo, mas quem sobra pode ficar sem jogar.",
@@ -96,7 +96,7 @@ export const GUIAS = [
       {
         h2: "Como fazer isso no Sorteador do Draft Play",
         p: [
-          "O Sorteador de times equilibrados faz os passos acima direto no navegador, sem cadastro. Você pode usá-lo mesmo que não use o resto do app.",
+          "O [Sorteador de times equilibrados](/ferramentas/sorteador) faz os passos acima direto no navegador, sem cadastro. Você pode usá-lo mesmo que não use o resto do app.",
           "Para montar a lista, adicione os jogadores um a um ou cole a lista do grupo de WhatsApp, um por linha. Só o nome já basta: “1. João” entra como jogador de linha, na média. Para trazer tudo preenchido, use o formato “1. João - Linha - 2”, onde o último número é o nível (1 abaixo da média, 2 na média, 3 acima da média) e a posição é Linha ou Goleiro. Nomes repetidos são ignorados e a lista fica salva no seu navegador para não se perder ao recarregar a página.",
           "Se houver combinados especiais, use o painel “Restrições (opcional)” logo abaixo da lista, com o botão “+ Nova”. Escolha “Juntos” ou “Separados” e marque os jogadores da regra, de dois em diante. As restrições ficam salvas só no seu navegador, como a lista; se você remove um jogador, ele sai das regras, e uma regra que fica com menos de dois jogadores desaparece. Depois do sorteio, a ferramenta informa se todas as restrições foram respeitadas ou avisa qual não foi possível cumprir.",
           "Depois, defina quantos jogam por time e escolha o que fazer se sobrar gente: Reserva, Incompleto ou Dividir a falta. Escolha também como o goleiro entra no sorteio: Fila da quadra, Conta no time ou Vaga à parte. Um aviso na própria tela, “Como vai ficar”, mostra a divisão antes de sortear (por exemplo, com 17 jogadores de linha: 5 + 5 + 5 + 2, e o último time pede três suplentes de outros times). Ao sortear, os goleiros são distribuídos primeiro e os demais seguem em serpentina, com ordem aleatória dentro de cada nível. Cada time mostra a soma de níveis, para você conferir o equilíbrio. Dá para sortear de novo quantas vezes quiser, mas lembre do passo 6.",
@@ -239,8 +239,8 @@ export const GUIAS = [
       {
         h2: "Como usar o Organizador de lista de presença gratuito",
         p: [
-          "O Draft Play tem uma ferramenta gratuita para quem quer organizar a lista sem criar conta: o Organizador de lista de presença. Você cola a lista do grupo, marca quem confirmou e vê, em seguida, os confirmados, os reservas e quantos times é possível formar. Os dados ficam no seu navegador e a ferramenta funciona bem como um quadro de controle no dia do jogo.",
-          "Depois de fechar a lista, é fácil levar os confirmados direto para o Sorteador de times equilibrados e montar os times com níveis e posição de cada jogador.",
+          "O Draft Play tem uma ferramenta gratuita para quem quer organizar a lista sem criar conta: o [Organizador de lista de presença](/ferramentas/lista-de-presenca). Você cola a lista do grupo, marca quem confirmou e vê, em seguida, os confirmados, os reservas e quantos times é possível formar. Os dados ficam no seu navegador e a ferramenta funciona bem como um quadro de controle no dia do jogo.",
+          "Depois de fechar a lista, é fácil levar os confirmados direto para o [Sorteador de times equilibrados](/ferramentas/sorteador) e montar os times com níveis e posição de cada jogador.",
         ],
       },
       {
@@ -371,7 +371,7 @@ export const GUIAS = [
       {
         h2: "Ferramentas gratuitas para fazer a conta",
         p: [
-          "O Draft Play oferece duas ferramentas gratuitas para este assunto. A Calculadora de divisão de despesas divide quadra, árbitro, água e extras entre os pagantes, e é útil para o rateio de cada jogo. O Modelo de controle financeiro organiza mensalidades, outras receitas e despesas do baba, mostra o saldo e permite baixar em CSV ou imprimir uma folha para fixar no grupo.",
+          "O Draft Play oferece duas ferramentas gratuitas para este assunto. A [Calculadora de divisão de despesas](/ferramentas/divisao-de-despesas) divide quadra, árbitro, água e extras entre os pagantes, e é útil para o rateio de cada jogo. O [Modelo de controle financeiro](/ferramentas/controle-financeiro) organiza mensalidades, outras receitas e despesas do baba, mostra o saldo e permite baixar em CSV ou imprimir uma folha para fixar no grupo.",
         ],
       },
       {
@@ -498,7 +498,7 @@ export const GUIAS = [
           },
         ],
         p: [
-          "O Sorteador de times equilibrados do Draft Play permite experimentar essas decisões sem cadastro. Em “Suplentes”, você escolhe entre Reserva, Incompleto e Dividir a falta. Em “Goleiro no sorteio”, escolhe entre Fila da quadra, Conta no time e Vaga à parte. A própria tela mostra como os times vão ficar antes de sortear, o que ajuda o grupo a visualizar o efeito de cada regra.",
+          "O [Sorteador de times equilibrados](/ferramentas/sorteador) do Draft Play permite experimentar essas decisões sem cadastro. Em “Suplentes”, você escolhe entre Reserva, Incompleto e Dividir a falta. Em “Goleiro no sorteio”, escolhe entre Fila da quadra, Conta no time e Vaga à parte. A própria tela mostra como os times vão ficar antes de sortear, o que ajuda o grupo a visualizar o efeito de cada regra.",
         ],
       },
       {
@@ -606,7 +606,7 @@ export const GUIAS = [
         p: [
           "Quando o grupo organiza um torneio ou um campeonato com tabela, o empate é de pontos, não de partida, e o regulamento precisa de uma ordem de critérios. As sequências mais comuns no futebol amador são, em ordem: número de vitórias, saldo de gols, gols marcados, confronto direto, disciplina (menos cartões) e, por último, sorteio.",
           "Escreva essa ordem antes do primeiro jogo e inclua o sorteio como último critério, para que a classificação nunca fique sem resposta. O confronto direto funciona bem com duas equipes empatadas; com três ou mais, é preciso definir como será a mini-classificação entre elas.",
-          "O Draft Play tem um modelo gratuito de Critérios de desempate, com três ordens comuns e o efeito de cada critério explicado, pronto para copiar para o regulamento. Para montar o regulamento completo, existe também o Gerador de regulamento, com formato, pontuação, desempate, atrasos e conduta.",
+          "O Draft Play tem um modelo gratuito de [Critérios de desempate](/modelos-de-torneio/criterios-de-desempate), com três ordens comuns e o efeito de cada critério explicado, pronto para copiar para o regulamento. Para montar o regulamento completo, existe também o [Gerador de regulamento](/ferramentas/gerador-de-regulamento), com formato, pontuação, desempate, atrasos e conduta.",
         ],
       },
       {
@@ -779,7 +779,7 @@ export const GUIAS = [
           },
         ],
         p: [
-          "Para torneios e campeonatos internos, o Draft Play tem um modelo gratuito de Controle de artilharia: você registra os gols de cada jogador e vê o ranking de artilheiros, com as posições empatadas tratadas corretamente, e pode copiar, imprimir ou baixar em CSV.",
+          "Para torneios e campeonatos internos, o Draft Play tem um modelo gratuito de [Controle de artilharia](/modelos-de-torneio/artilharia): você registra os gols de cada jogador e vê o ranking de artilheiros, com as posições empatadas tratadas corretamente, e pode copiar, imprimir ou baixar em CSV.",
           "No Draft Play completo, o app registra gols, assistências e cartões durante a partida e alimenta rankings por gols, assistências, MVP, mês e fair-play. Cada jogador tem um perfil com conquistas, divisões de Ferro a Diamante e um link público opcional para compartilhar.",
         ],
       },
@@ -869,7 +869,7 @@ export const GUIAS = [
         h2: "Passo 4: calcule o valor por pessoa",
         p: [
           "Some o custo da quadra com o do material básico (bola, coletes, água) e divida pelo número de pessoas que costuma jogar. Se a quadra custa R$ 150 por jogo e vão 12 pessoas, o custo é de R$ 12,50 cada. Arredonde para cima e guarde a diferença como pequena reserva do grupo.",
-          "Escolha entre mensalidade, rateio por jogo ou o modelo misto, em que os fixos pagam mensalidade e os avulsos pagam por jogo. O guia sobre mensalidade e rateio da quadra detalha as três opções, e a Calculadora de divisão de despesas faz a conta com cenários de faltas e convidados.",
+          "Escolha entre mensalidade, rateio por jogo ou o modelo misto, em que os fixos pagam mensalidade e os avulsos pagam por jogo. O guia sobre [mensalidade e rateio da quadra](/guias/como-cobrar-mensalidade-e-rateio-da-quadra) detalha as três opções, e a Calculadora de divisão de despesas faz a conta com cenários de faltas e convidados.",
         ],
       },
       {
@@ -913,7 +913,7 @@ export const GUIAS = [
       {
         h2: "Ferramentas gratuitas para começar",
         p: [
-          "O Draft Play oferece ferramentas gratuitas que ajudam nesses primeiros passos, todas sem cadastro e direto no navegador: o Organizador de lista de presença, para controlar quem confirmou e quem está na reserva; o Sorteador de times equilibrados, que usa o nível e a posição de cada jogador; a Calculadora de divisão de despesas, para o valor por pessoa; e o Modelo de controle financeiro, para registrar quem pagou. Quando o grupo crescer, o app completo reúne tudo em um só lugar.",
+          "O Draft Play oferece ferramentas gratuitas que ajudam nesses primeiros passos, todas sem cadastro e direto no navegador: o [Organizador de lista de presença](/ferramentas/lista-de-presenca), para controlar quem confirmou e quem está na reserva; o [Sorteador de times equilibrados](/ferramentas/sorteador), que usa o nível e a posição de cada jogador; a [Calculadora de divisão de despesas](/ferramentas/divisao-de-despesas), para o valor por pessoa; e o [Modelo de controle financeiro](/ferramentas/controle-financeiro), para registrar quem pagou. Quando o grupo crescer, o app completo reúne tudo em um só lugar.",
         ],
       },
       {
@@ -968,34 +968,34 @@ export const GUIAS = [
         h2: "Etapa 3: calcule o tempo que o torneio leva",
         p: [
           "A conta do tempo muda tudo. Multiplique o número de jogos pela duração da partida mais o intervalo, e divida pelo número de campos. Seis equipes em pontos corridos, turno único, têm 15 jogos em cinco rodadas. Com partidas de 20 minutos, intervalo de 5 e um só campo, o torneio dura 370 minutos, ou seis horas e dez minutos. Com três campos, cai para duas horas.",
-          "Deixe uma folga de 10% a 20% para atrasos, aquecimento e cerimônia de premiação. A Calculadora de torneio faz essa conta para mata-mata, pontos corridos e fase de grupos, e o modelo de Calendário de jogos distribui os horários de cada partida.",
+          "Deixe uma folga de 10% a 20% para atrasos, aquecimento e cerimônia de premiação. A [Calculadora de torneio](/ferramentas/calculadora-torneio) faz essa conta para mata-mata, pontos corridos e fase de grupos, e o modelo de [Calendário de jogos](/modelos-de-torneio/calendario-de-partidas) distribui os horários de cada partida.",
         ],
       },
       {
         h2: "Etapa 4: faça o orçamento",
         p: [
           "O orçamento responde a uma pergunta que decide tudo: quanto cobrar de cada equipe. Liste as despesas (quadra, arbitragem, troféus, água e material) e as outras receitas (patrocínio, venda de bebidas), e divida a diferença pelo número de equipes.",
-          "Exemplo: oito equipes, despesas de R$ 1.200 (quadra R$ 600, arbitragem R$ 400 e troféus R$ 200) e R$ 200 de patrocínio. A inscrição é (1.200 menos 200) dividido por 8, ou R$ 125 por equipe. Com dez equipes, cai para R$ 100. O modelo de Orçamento do torneio faz essa conta automaticamente. Reserve de 5% a 10% para imprevistos.",
+          "Exemplo: oito equipes, despesas de R$ 1.200 (quadra R$ 600, arbitragem R$ 400 e troféus R$ 200) e R$ 200 de patrocínio. A inscrição é (1.200 menos 200) dividido por 8, ou R$ 125 por equipe. Com dez equipes, cai para R$ 100. O modelo de [Orçamento do torneio](/modelos-de-torneio/orcamento-do-torneio) faz essa conta automaticamente. Reserve de 5% a 10% para imprevistos.",
         ],
       },
       {
         h2: "Etapa 5: escreva o regulamento",
         p: [
           "O regulamento é o contrato do torneio. Ele define formato, pontuação, duração, atraso e W.O., cartões, desempate e o que acontece nos casos omissos. As brigas de campeonato quase sempre nascem de regras que ninguém escreveu antes.",
-          "Use o Gerador de regulamento do Draft Play para ter um texto-base e ajuste ao seu caso. Divulgue a todas as equipes antes do primeiro jogo e peça que um representante de cada uma leia e concorde. Escolha também a ordem de desempate, como número de vitórias, saldo de gols, gols marcados, confronto direto e sorteio.",
+          "Use o [Gerador de regulamento](/ferramentas/gerador-de-regulamento) do Draft Play para ter um texto-base e ajuste ao seu caso. Divulgue a todas as equipes antes do primeiro jogo e peça que um representante de cada uma leia e concorde. Escolha também a ordem de desempate, como número de vitórias, saldo de gols, gols marcados, confronto direto e sorteio.",
         ],
       },
       {
         h2: "Etapa 6: monte a tabela e o calendário",
         p: [
           "Com o formato e o regulamento fechados, gere a tabela de jogos. No mata-mata, as melhores equipes são cabeças de chave e só se encontram nas fases finais; se o número de equipes não é potência de 2, as melhores avançam direto com um bye. Na fase de grupos, as equipes se distribuem em serpentina para equilibrar os grupos.",
-          "Os modelos gratuitos de Tabela de mata-mata, Fase de grupos e Pontos corridos geram a tabela correspondente. Depois, o Calendário de jogos coloca horário e campo em cada partida, para que cada equipe saiba quando joga.",
+          "Os modelos gratuitos de [Tabela de mata-mata](/modelos-de-torneio/tabela-mata-mata), [Fase de grupos](/modelos-de-torneio/grupos-e-classificacao) e [Pontos corridos](/modelos-de-torneio/pontos-corridos) geram a tabela correspondente. Depois, o Calendário de jogos coloca horário e campo em cada partida, para que cada equipe saiba quando joga.",
         ],
       },
       {
         h2: "Etapa 7: controle presença, resultados e artilharia",
         p: [
-          "Durante o torneio, o controle é o que sustenta a credibilidade. Use a Lista de presença por equipe para conferir quem está inscrito, a Súmula de resultados para anotar o placar de cada jogo e a Tabela de artilharia para acompanhar os gols de cada jogador. Atualize a classificação ao final de cada rodada e divulgue no grupo.",
+          "Durante o torneio, o controle é o que sustenta a credibilidade. Use a [Lista de presença por equipe](/modelos-de-torneio/lista-presenca-por-equipe) para conferir quem está inscrito, a [Súmula de resultados](/modelos-de-torneio/controle-de-resultados) para anotar o placar de cada jogo e a [Tabela de artilharia](/modelos-de-torneio/artilharia) para acompanhar os gols de cada jogador. Atualize a classificação ao final de cada rodada e divulgue no grupo.",
           "Registre também as ocorrências, como cartões, atrasos e W.O. Essa memória protege a organização quando surge uma contestação.",
         ],
       },
@@ -1103,7 +1103,7 @@ export const GUIAS = [
         h2: "Fair-play como cultura do grupo",
         p: [
           "Regra evita o pior, mas é a cultura do grupo que faz o baba ser um bom lugar. Cumprimentar o adversário ao final, ajudar o jogador que caiu, reconhecer a falta cometida e não discutir o placar são hábitos que se espalham quando os mais experientes dão o exemplo.",
-          "Reconhecer o fair-play também ajuda. Um ranking de fair-play, uma menção no resumo da semana ou um prêmio simbólico no fim da temporada mostram que o grupo valoriza o bom comportamento tanto quanto os gols.",
+          "Reconhecer o fair-play também ajuda, e o guia de [ranking de artilheiros e assistências](/guias/como-montar-ranking-de-gols-e-assistencias-do-baba) mostra como incluí-lo. Um ranking de fair-play, uma menção no resumo da semana ou um prêmio simbólico no fim da temporada mostram que o grupo valoriza o bom comportamento tanto quanto os gols.",
         ],
       },
       {
@@ -1125,6 +1125,20 @@ export const GUIAS = [
           "Como lidar com reclamações constantes? Combine que a marcação da falta é de quem sofreu, e que discussão longa vale um aviso. Se persistir, converse em particular.",
           "O cartão amarelo deve gerar suspensão? Depende do grupo. Um modelo comum é acumular um número de amarelos (por exemplo três) antes de ficar fora de um jogo.",
           "Vale ter um código de conduta escrito? Vale, desde que curto: poucas regras claras funcionam melhor que um texto longo que ninguém lê.",
+        ],
+      },
+      {
+        h2: "Como mediar um conflito entre dois jogadores",
+        p: [
+          "Quando dois jogadores se estranham, a primeira regra é não deixar a discussão acontecer na frente de todos. Separe os dois, deixe cada um falar sem interrupção e peça que descrevam o que aconteceu, e não o que acham do outro. Muitos conflitos de baba nascem de um lance ambíguo, e a conversa calma desfaz o mal-entendido.",
+          "Se a conversa não resolve, proponha um período de distância: os dois jogam em times diferentes por algumas semanas, ou um deles fica uma partida fora. Esse tipo de solução temporária costuma ser aceito porque ninguém é culpado, e a tensão tem tempo de baixar. Registre o combinado, para que a medida não pareça perseguição.",
+        ],
+      },
+      {
+        h2: "Conduta fora de campo: o grupo de mensagens",
+        p: [
+          "O comportamento no grupo de mensagens também faz parte da conduta. Piadas pesadas, zoações que passam do ponto, discussões políticas e mensagens de madrugada afastam gente que gosta do jogo, mas não do ambiente. Combine que o grupo serve para organizar o baba, e que conversas paralelas ficam em outro canal.",
+          "Cobranças e advertências nunca devem ser feitas em público. Elas vão por mensagem privada, e só os resultados gerais, como a lista de presença e o saldo do caixa, aparecem para todos. Esse cuidado protege as pessoas e preserva a imagem de quem organiza.",
         ],
       },
       {
@@ -1181,7 +1195,7 @@ export const GUIAS = [
       {
         h2: "Dinheiro transparente evita desgaste",
         p: [
-          "Cobranças confusas e caixa pouco claro desgastam qualquer grupo. Combine valor, vencimento e forma de pagamento, registre cada pagamento e mostre o saldo ao grupo uma vez por mês. O guia sobre mensalidade e rateio da quadra detalha como fazer isso, e o Modelo de controle financeiro gratuito ajuda no registro.",
+          "Cobranças confusas e caixa pouco claro desgastam qualquer grupo. Combine valor, vencimento e forma de pagamento, registre cada pagamento e mostre o saldo ao grupo uma vez por mês. O guia sobre [mensalidade e rateio da quadra](/guias/como-cobrar-mensalidade-e-rateio-da-quadra) detalha como fazer isso, e o [Modelo de controle financeiro](/ferramentas/controle-financeiro) gratuito ajuda no registro.",
           "Quando o preço da quadra aumentar, avise com antecedência, mostre a conta e decida com o grupo como será repartido o aumento. Surpresas de preço são um dos principais motivos de saída.",
         ],
       },
@@ -1189,7 +1203,7 @@ export const GUIAS = [
         h2: "Crie pequenas tradições",
         p: [
           "O que faz o grupo valer a pena além do jogo são as tradições: o churrasco do fim da temporada, o torneio interno do aniversário do baba, a camisa do grupo, o troféu de artilheiro. Elas dão identidade e motivo para voltar mesmo nas semanas em que o jogo está fraco.",
-          "Rankings e estatísticas também funcionam como tradição. Um ranking de artilheiros, assistências e fair-play, divulgado com carinho toda semana, cria uma disputa leve que sustenta o interesse. O guia sobre ranking mostra como montar, e o guia de torneio interno mostra como organizar um campeonato do grupo.",
+          "Rankings e estatísticas também funcionam como tradição. Um ranking de artilheiros, assistências e fair-play, divulgado com carinho toda semana, cria uma disputa leve que sustenta o interesse. O guia sobre [ranking de artilheiros e assistências](/guias/como-montar-ranking-de-gols-e-assistencias-do-baba) mostra como montar, e o guia de [torneio de futebol amador](/guias/como-organizar-torneio-interno-de-futebol-amador) mostra como organizar um campeonato do grupo.",
         ],
       },
       {
@@ -1223,6 +1237,20 @@ export const GUIAS = [
           "Como recomeçar um baba que parou? Faça um convite direto aos antigos jogadores, escolha um horário simples, combine as regras de novo e faça um primeiro jogo com sorteio equilibrado, para dar sensação de recomeço.",
           "E se a quadra fechar? Mantenha uma lista de quadras alternativas por região. Quem tem plano B perde menos tempo entre uma quadra e outra.",
           "O que fazer com jogadores que sempre faltam? Converse com eles, registre as faltas e aplique a regra combinada. Muitos só precisam de um lembrete de que a vaga tem demanda.",
+        ],
+      },
+      {
+        h2: "Como fazer a revisão trimestral do baba",
+        p: [
+          "A cada três meses, reserve dez minutos para uma conversa rápida no grupo, e não uma reunião longa. Faça três perguntas: o que está funcionando, o que está incomodando e o que gostaríamos de experimentar. As respostas mostram problemas pequenos antes que virem motivo de saída.",
+          "Olhe também os números do período: média de confirmados por jogo, quantidade de faltas, saldo do caixa e jogadores novos que entraram. Um baba que perdeu três jogadores e não recebeu nenhum em três meses está dando um aviso claro, mesmo que ninguém tenha reclamado.",
+        ],
+      },
+      {
+        h2: "Quando pausar, mudar ou encerrar",
+        p: [
+          "Nem todo problema se resolve com mais esforço. Se o horário deixou de servir à maioria, mude o horário. Se a quadra ficou cara demais, procure outra ou aumente o grupo. Se o inverno, as férias ou o fim de ano reduzem muito a presença, combine uma pausa com data para voltar, em vez de deixar o baba desaparecer sem aviso.",
+          "Encerrar também é uma decisão legítima, e é melhor tomá-la de forma coletiva e com carinho do que deixar o grupo esvaziar até morrer. Se alguém quiser retomar depois, o histórico, a lista de contatos e as regras anotadas tornam o recomeço muito mais fácil.",
         ],
       },
       {

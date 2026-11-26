@@ -238,6 +238,21 @@ export const MODELOS_ARTIGOS = {
         'Para calcular a classificação automaticamente, passe os placares para o modelo de pontos corridos.',
       ],
     },
+    {
+      h2: 'Exemplo de uso em um torneio',
+      p: [
+        'Em um torneio de seis equipes em pontos corridos, a rodada 1 tem três jogos: A × B, C × D e E × F, cada um com horário e campo. Ao final do primeiro jogo, o responsável anota 2 x 1 para a equipe A, as duas equipes conferem e assinam, e só então a mesa chama o jogo seguinte. No fim da rodada, os três placares são passados para a tabela de classificação do modelo de pontos corridos.',
+      ],
+    },
+    {
+      h2: 'Perguntas frequentes',
+      ul: [
+        'Quem deve guardar as súmulas? A organização, até o fim do torneio e por algumas semanas depois, para resolver qualquer contestação.',
+        'Preciso de uma súmula por jogo? O modelo gera uma folha por rodada, com todos os jogos dela, o que reduz o papel e facilita a conferência.',
+        'E se o placar for corrigido depois? Anote a correção na própria súmula, com data e motivo, e avise as equipes envolvidas.',
+        'Dá para usar no mata-mata? Dá. Escolha o formato mata-mata e a súmula sai com os confrontos da chave, rodada a rodada.',
+      ],
+    },
   ],
 
   'lista-presenca-por-equipe': [

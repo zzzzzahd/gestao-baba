@@ -9,6 +9,7 @@ import Logo from '../Logo';
 import PublicPagesFooter from '../PublicPagesFooter';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { TOOLS } from '../../content/toolsCatalog';
+import { TOOLS_ARTIGOS } from '../../content/toolsArtigos';
 
 export const inputCls =
   'w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-cyan-electric transition-colors';
@@ -22,6 +23,7 @@ export function ToolLayout({
   privacyNote = 'Os cálculos acontecem no seu navegador: o que você digita aqui não é enviado a nenhum servidor do Draft Play. Os resultados são estimativas baseadas nos valores informados.',
 }) {
   usePageMeta(metaTitle, metaDescription);
+  const articleSections = article ?? TOOLS_ARTIGOS[slug];
   const others = related ?? TOOLS.filter((t) => t.slug !== slug).map((t) => ({ key: t.slug, path: t.path, name: t.name, short: t.short }));
   return (
     <div className="min-h-screen bg-black text-white font-sans">
@@ -63,9 +65,9 @@ export function ToolLayout({
             </section>
           )}
 
-          {article && article.length > 0 && (
+          {articleSections && articleSections.length > 0 && (
             <article className="space-y-6">
-              {article.map((sec) => (
+              {articleSections.map((sec) => (
                 <section key={sec.h2} className="space-y-3">
                   <h2 className="text-base font-black">{sec.h2}</h2>
                   {(sec.p ?? []).map((t) => (

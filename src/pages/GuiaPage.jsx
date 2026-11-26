@@ -9,6 +9,7 @@ import NotFoundPage from './NotFoundPage';
 import useDocumentHead from '../hooks/useDocumentHead';
 import { GUIAS, getGuia } from '../data/guias';
 import { guiaSeo } from '../content/guiasSeo';
+import { renderRich } from '../utils/richText';
 
 // '2026-10-12' -> '12/10/2026' (sem passar por Date, evita deslocamento de fuso)
 const formatDate = (iso) => {
@@ -47,11 +48,11 @@ const GuiaPage = () => {
           <section key={s.h2} className="space-y-3">
             <h2 className="text-xl md:text-2xl font-black tracking-tight">{s.h2}</h2>
             {(s.p || []).map((txt, i) => (
-              <p key={i} className="text-sm md:text-base opacity-80 leading-relaxed">{txt}</p>
+              <p key={i} className="text-sm md:text-base opacity-80 leading-relaxed">{renderRich(txt)}</p>
             ))}
             {s.ul && (
               <ul className="list-disc pl-5 space-y-2 text-sm md:text-base opacity-80 leading-relaxed">
-                {s.ul.map((item, i) => <li key={i}>{item}</li>)}
+                {s.ul.map((item, i) => <li key={i}>{renderRich(item)}</li>)}
               </ul>
             )}
             {s.media && s.media.length > 0 && (
