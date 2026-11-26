@@ -14,7 +14,7 @@ export const inputCls =
   'w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-cyan-electric transition-colors';
 
 export function ToolLayout({
-  slug, title, metaTitle, metaDescription, intro, children, howTo = [], premises = [], limitations,
+  slug, title, metaTitle, metaDescription, intro, children, howTo = [], premises = [], limitations, article,
   hub = { to: '/ferramentas', label: 'Todas as ferramentas' },
   relatedTitle = 'Outras ferramentas',
   related,
@@ -61,6 +61,24 @@ export function ToolLayout({
               </ul>
               {limitations && <p className="text-xs opacity-55 leading-relaxed">{limitations}</p>}
             </section>
+          )}
+
+          {article && article.length > 0 && (
+            <article className="space-y-6">
+              {article.map((sec) => (
+                <section key={sec.h2} className="space-y-3">
+                  <h2 className="text-base font-black">{sec.h2}</h2>
+                  {(sec.p ?? []).map((t) => (
+                    <p key={t} className="text-sm opacity-75 leading-relaxed">{t}</p>
+                  ))}
+                  {sec.ul && (
+                    <ul className="list-disc pl-5 space-y-2 text-sm opacity-75 leading-relaxed">
+                      {sec.ul.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </article>
           )}
 
           <section aria-labelledby="privacidade-ferramenta" className="text-xs opacity-55 leading-relaxed">

@@ -10,9 +10,9 @@ export const GUIAS_PATH = '/guias';
 export const guiaPath = (slug) => `${GUIAS_PATH}/${slug}`;
 
 export const GUIAS_INDEX_SEO = {
-  title: 'Guias para organizar seu baba | Draft Play',
+  title: 'Como Organizar um Baba: Guias Práticos | Draft Play',
   description:
-    'Guias práticos para organizar o baba: sorteio equilibrado, lista de presença, cobrança de mensalidade, regras de goleiro e reserva, desempate e ranking.',
+    'Como organizar um baba: guias sobre sorteio de times equilibrados, lista de presença, mensalidade, goleiro e reserva, desempate e ranking de artilheiros.',
   canonical: `${SITE_URL}${GUIAS_PATH}`,
   jsonLd: {
     '@context': 'https://schema.org',

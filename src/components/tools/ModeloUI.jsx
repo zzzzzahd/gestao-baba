@@ -5,6 +5,7 @@ import React, { useMemo, useState } from 'react';
 import { Printer, Download } from 'lucide-react';
 import { ToolLayout, Field, CopyButton, inputCls } from './ui';
 import { MODELOS, MODELOS_HUB, modeloPath } from '../../content/modelosCatalog';
+import { MODELOS_ARTIGOS } from '../../content/modelosArtigos';
 import { parsePlayerList } from '../../utils/teamBalancer';
 import { downloadTextFile, printText } from '../../utils/exportFile';
 
@@ -21,6 +22,7 @@ export function ModeloLayout({ slug, title, intro, howTo, premises, limitations,
       howTo={howTo}
       premises={premises}
       limitations={limitations}
+      article={MODELOS_ARTIGOS[slug]}
       hub={{ to: MODELOS_HUB.path, label: 'Todos os modelos' }}
       relatedTitle="Outros modelos"
       related={related}
