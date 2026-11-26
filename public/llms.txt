@@ -24,6 +24,10 @@ Parte das ferramentas é pública e funciona sem cadastro. Os recursos de grupo 
 - [Regras de goleiro e reserva no baba](https://www.draftplay.app.br/guias/regras-de-goleiro-e-reserva-no-baba)
 - [Como resolver empate no baba](https://www.draftplay.app.br/guias/como-resolver-empate-no-baba)
 - [Como montar ranking de gols e assistências](https://www.draftplay.app.br/guias/como-montar-ranking-de-gols-e-assistencias-do-baba)
+- [Como começar um baba do zero](https://www.draftplay.app.br/guias/como-comecar-um-baba-do-zero)
+- [Como organizar um torneio de futebol amador](https://www.draftplay.app.br/guias/como-organizar-torneio-interno-de-futebol-amador)
+- [Regras de conduta e fair-play no baba](https://www.draftplay.app.br/guias/regras-de-conduta-e-fair-play-no-baba)
+- [Como manter o baba funcionando](https://www.draftplay.app.br/guias/como-manter-o-baba-funcionando)
 
 ## Modelos de torneio
 

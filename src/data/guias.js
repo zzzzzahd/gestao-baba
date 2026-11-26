@@ -259,6 +259,16 @@ export const GUIAS = [
         ],
       },
       {
+        h2: "Perguntas frequentes sobre a lista de presença",
+        ul: [
+          "Quanto tempo antes devo fechar a lista? Duas a três horas antes costuma ser suficiente para chamar substitutos, mas em quadras com reserva antecipada vale fechar no dia anterior.",
+          "Posso aceitar confirmação pelo grupo e também por mensagem privada? Pode, desde que o organizador passe tudo para a lista única. A lista oficial precisa estar em um só lugar, e só vale o que está nela.",
+          "E se o grupo é grande e a lista sempre lota? Use a ordem de confirmação com um incentivo: quem ficou na reserva na semana anterior tem prioridade na seguinte. Isso distribui as vagas de forma justa.",
+          "Como evitar que alguém confirme por todos os amigos? Peça que cada um confirme o próprio nome. Confirmações em nome de terceiros geram faltas que ninguém sabe de quem é a responsabilidade.",
+          "Devo cobrar de quem confirmou e faltou? Depende do que o grupo combinou. Se a quadra é paga por jogo e a falta faz o valor subir para os demais, muitos grupos cobram a parte do faltoso sem aviso, desde que isso esteja escrito.",
+        ],
+      },
+      {
         h2: "Checklist da lista de presença",
         ul: [
           "Dia, hora, local e número de vagas escritos no topo da mensagem.",
@@ -380,6 +390,17 @@ export const GUIAS = [
         ],
       },
       {
+        h2: "Perguntas frequentes sobre a cobrança",
+        ul: [
+          "Quem falta no mês paga a mensalidade? Na mensalidade fixa, sim, porque o valor cobre o aluguel da quadra, que não muda com as faltas. Se o grupo preferir, pode oferecer o modelo por jogo para quem joga pouco.",
+          "Como cobrar o convidado avulso? Cobre o valor do rateio do dia, ou um pouco mais, para que ele não saia mais barato do que quem paga a mensalidade. Informe o valor antes de ele chegar.",
+          "Posso cobrar uma taxa de entrada? Pode, em especial para cobrir bola, coletes e material. Deixe claro para o que serve e mostre no caixa.",
+          "O que fazer se a quadra aumenta o preço? Avise o grupo com antecedência, mostre a nova conta e decida em conjunto se o valor sobe, se o número de jogadores aumenta ou se há outra quadra.",
+          "Como devolver o saldo que sobrou no caixa? A prática mais comum é manter o saldo para a próxima temporada ou usá-lo em uma confraternização. Se alguém sair do grupo, combine antes se há devolução.",
+          "Quem guarda o dinheiro? Escolha uma pessoa de confiança, de preferência com uma conta separada da pessoal, e peça que outra pessoa confira o extrato uma vez por mês.",
+        ],
+      },
+      {
         h2: "Checklist da cobrança",
         ul: [
           "Escolha mensalidade, rateio por jogo ou um modelo misto.",
@@ -487,6 +508,30 @@ export const GUIAS = [
         ],
       },
       {
+        h2: "Três cenários para comparar as regras",
+        p: [
+          "Cenário 1: 12 confirmados, sendo 2 goleiros e 10 de linha, dois times de cinco com o goleiro contando no time. Cada time fica com um goleiro e quatro de linha, e sobram dois jogadores de linha, que viram reserva. É o caso mais simples, e funciona bem com goleiro fixo.",
+          "Cenário 2: 17 jogadores de linha e 3 goleiros, três times de cinco, com o goleiro em vaga à parte. Cada time recebe cinco de linha mais um goleiro, o que usa 15 jogadores de linha e deixa 2 sobrando. Se o grupo escolher “time incompleto”, o último time fica com 2 de linha e pede 3 suplentes emprestados; se escolher “dividir a falta”, os três times jogam com 4 ou 5 de linha, repartindo a diferença; se escolher “reserva”, os dois que sobraram aguardam.",
+          "Cenário 3: 14 jogadores e apenas 1 goleiro. Não dá para ter um goleiro por time, então o grupo precisa de uma regra de contingência: o goleiro joga o dia todo em rodízio entre os times, ou os times alternam um jogador de linha no gol a cada partida. Combinar isso antes evita que o goleiro vire alvo de reclamação.",
+        ],
+      },
+      {
+        h2: "Como valorizar o goleiro sem criar desigualdade",
+        p: [
+          "Goleiro é a posição mais difícil de preencher em quase todo baba, e o grupo que o trata bem raramente fica sem ele. Alguns grupos dão ao goleiro fixo um desconto na mensalidade ou isentam do rateio da quadra. Se fizer isso, escreva a regra, para que não pareça favor.",
+          "Outra prática é proteger o goleiro de lesões simples: bola molhada, luvas em bom estado e chuteiras sem trava na quadra. Peça também que o goleiro avise com antecedência quando não puder ir, porque a falta dele atrapalha mais do que a de qualquer outro jogador.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre goleiro e reserva",
+        ul: [
+          "O goleiro pode jogar na linha em outro jogo? Pode, desde que o grupo combine e que isso não deixe nenhum time sem goleiro. Em geral, quem é goleiro no dia fica no gol até o fim dos jogos.",
+          "O reserva que chegou cedo tem prioridade sobre quem confirmou e atrasou? A regra mais aceita é pela ordem de confirmação, e o atraso passa a vaga ao primeiro da reserva, como combinado no regulamento do grupo.",
+          "Posso trocar de goleiro no meio do jogo? Sim, se for acordado entre os times e anotado. A troca por lesão ou cansaço é a mais comum, e o reserva ou outro goleiro assume até o fim da partida.",
+          "O que fazer quando dois goleiros querem jogar no mesmo time? Distribua um por time. Se ambos forem bem avaliados, a serpentina de níveis resolve, porque coloca o melhor goleiro num time e o segundo no outro.",
+        ],
+      },
+      {
         h2: "Checklist de goleiro e reserva",
         ul: [
           "Escolha o modelo de goleiro: fixo, rodízio ou fila da quadra.",
@@ -585,6 +630,30 @@ export const GUIAS = [
         ],
         p: [
           "No Draft Play, o empate pausa o cronômetro e abre o desempate por par ou ímpar entre os dois times envolvidos, sem alterar o restante da fila. O resultado fica registrado na partida. A mesma tela de placar, com cronômetro e fila de times, está disponível no Sorteador gratuito, na opção de começar a partida com os times sorteados.",
+        ],
+      },
+      {
+        h2: "Exemplo de classificação com desempate",
+        p: [
+          "Imagine um torneio interno de quatro equipes em pontos corridos, três jogos por equipe. Ao final, o Time A tem 7 pontos (duas vitórias e um empate), o Time B também tem 7 pontos (duas vitórias e um empate), e os Times C e D têm 1 ponto cada. A disputa pelo primeiro lugar é um empate de pontos entre A e B.",
+          "Se o regulamento fala em número de vitórias, os dois têm duas e o empate continua; o confronto direto também não decide, porque A e B empataram entre si. No saldo de gols, A marcou 8 e sofreu 4 (saldo de 4) e B marcou 7 e sofreu 5 (saldo de 2). O Time A é o primeiro. O critério seguinte, gols marcados, só entraria se os saldos também fossem iguais. Repare que o sorteio nem chegou a ser necessário, e é exatamente isso que uma ordem bem escrita faz: resolve quase tudo antes de depender da sorte.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre empate",
+        ul: [
+          "Empate vale como vitória para quem está na fila? Só se o grupo combinar. O mais comum é tratar o empate como derrota para os dois ou decidi-lo por par ou ímpar, nunca deixar sem decisão.",
+          "Posso usar pênaltis só na final do torneio? Sim, e é comum. Na fase de classificação, o empate vale ponto; na final, em que alguém precisa ser campeão, entram pênaltis ou gol de ouro.",
+          "Se três times empatam em pontos, o confronto direto resolve? Só se os jogos entre eles formarem uma classificação com resultado claro. Se houver ciclo, volte ao saldo de gols e depois aos gols marcados.",
+          "E se o empate for no placar de zero a zero? O mesmo critério vale. Combine só que um zero a zero não deve dar vantagem a nenhum dos times.",
+          "Quem decide quando a regra é omissa? A organização, de preferência na mesma hora e com registro. Depois, vale incluir o caso no regulamento do próximo torneio.",
+        ],
+      },
+      {
+        h2: "Como registrar o desempate para ninguém contestar",
+        p: [
+          "Anote, junto com o placar, qual foi o critério usado e quem venceu. Em uma súmula simples, uma linha basta: “1 x 1, decidido por par ou ímpar: Time B”. Se o grupo usa o regulamento do torneio, cite o artigo que previa aquele critério.",
+          "Essa pequena formalidade protege a organização e os jogadores. Se alguém reclamar na semana seguinte, basta mostrar o registro e a regra que estava escrita antes do jogo.",
         ],
       },
       {
@@ -715,6 +784,43 @@ export const GUIAS = [
         ],
       },
       {
+        h2: "Exemplo de ranking com posições empatadas",
+        p: [
+          "Suponha que, ao final de um mês, os artilheiros do baba sejam Rafa com 7 gols, Bruno e Caio com 5 cada, Diego com 3 e Edu e Fábio com 2 cada. O ranking correto é: 1º Rafa, 2º Bruno e Caio (empatados), 4º Diego e 5º Edu e Fábio (empatados). Repare que não existe 3º lugar, porque duas pessoas ocupam o segundo.",
+          "Se o grupo quiser desempatar Bruno e Caio, olha primeiro para o número de jogos disputados: se Bruno fez os 5 gols em 4 jogos e Caio em 6, Bruno fica na frente. Se os jogos também forem iguais, vale o número de assistências, e só então o sorteio.",
+        ],
+      },
+      {
+        h2: "Como corrigir erros sem confusão",
+        p: [
+          "Erro de registro acontece: gol creditado ao jogador errado, assistência esquecida, gol contra anotado como gol a favor. Combine um prazo curto para pedir correção, por exemplo até dois dias depois do jogo, e quem corrige é a mesma pessoa que anotou ou a organização.",
+          "Tudo que for alterado deve ser comunicado ao grupo, com o motivo. Ajustes feitos em silêncio parecem manipulação, mesmo quando são honestos. Passado o prazo, o ranking fica como está.",
+        ],
+      },
+      {
+        h2: "E os goleiros e os defensores no ranking?",
+        p: [
+          "Um ranking só de gols deixa goleiros e zagueiros de fora. Para incluí-los, crie categorias próprias. Uma sugestão simples é o ranking de “jogos sem sofrer gol”, que premia a defesa, e o de fair-play, que premia quem recebe menos cartões. Assim o prêmio de destaque do mês não vai sempre para os mesmos atacantes.",
+          "Se o grupo escolher o melhor do dia por votação, vale limitar o voto a quem esteve no jogo e não permitir votar em si mesmo. Fica barato de operar e dá reconhecimento a quem trabalhou fora do foco dos gols.",
+        ],
+      },
+      {
+        h2: "Quando zerar o ranking e como premiar",
+        p: [
+          "Há dois ritmos que funcionam: o ranking mensal, que zera todo mês e renova a disputa, e o da temporada, que acumula o ano inteiro. Os dois podem conviver. No fim da temporada, premie o artilheiro, o líder de assistências e o fair-play com algo simbólico: um troféu simples, o direito de escolher o time na final ou o nome gravado em uma placa do grupo.",
+          "O prêmio não precisa custar caro. O que dá valor é o reconhecimento público, como um post com foto do vencedor, escrito de forma carinhosa.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre o ranking",
+        ul: [
+          "O gol de pênalti conta na artilharia? Conta, a menos que o grupo decida o contrário. Combine antes, principalmente se um jogador cobra todos os pênaltis do time.",
+          "Gol de goleiro de linha conta? Conta como qualquer outro gol. O que não conta é gol contra, que fica fora da artilharia.",
+          "Quem entra no meio da temporada fica em desvantagem? Fica, no ranking acumulado, e por isso o ranking mensal é útil: todo mês é uma nova disputa.",
+          "O ranking pode incluir jogos de torneio? Sim, mas combine se os gols de torneio contam no mesmo ranking ou em uma tabela separada, para não misturar competições.",
+        ],
+      },
+      {
         h2: "Checklist do ranking",
         ul: [
           "Decida o que será registrado: gols, assistências, cartões, presenças e vitórias.",
@@ -723,6 +829,411 @@ export const GUIAS = [
           "Crie mais de um ranking: artilharia, assistências, fair-play e melhor do mês.",
           "Publique a fórmula de pontuação antes do mês começar.",
           "Deixe os convidados fora do ranking do grupo.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "como-comecar-um-baba-do-zero",
+    title: "Como começar um baba do zero: passo a passo",
+    description:
+      "Como montar um baba do zero: reunir jogadores, escolher quadra e horário, definir regras, calcular o valor por pessoa e fazer o primeiro jogo dar certo.",
+    published: "2026-11-26",
+    updated: "2026-11-26",
+    intro:
+      "Todo baba que dura anos começou com alguém dizendo “vamos marcar um joguinho?”. O que separa o grupo que vira tradição do que acaba no segundo mês quase nunca é o talento dos jogadores, e sim a organização: horário fixo, regras combinadas e dinheiro às claras. Este guia mostra, em ordem, o que fazer para montar um baba do zero, desde reunir os primeiros jogadores até fazer o primeiro jogo e ajustar o que não funcionou.",
+    sections: [
+      {
+        h2: "Passo 1: reúna o grupo-base",
+        p: [
+          "Comece com gente que você conhece e que gosta de jogar. O ideal é juntar entre 12 e 16 pessoas interessadas para ter pelo menos 10 confirmados em cada dia, já que sempre haverá faltas. Convide por mensagem direta, e não por um aviso genérico, porque o convite pessoal tem muito mais resposta.",
+          "Procure variedade de nível, e não só os melhores amigos do futebol. Um grupo só de craques cansa os iniciantes, e um grupo só de iniciantes cansa os craques. Com níveis variados, o sorteio equilibrado consegue montar jogos parelhos.",
+          "Crie um grupo de mensagens só para o baba, com nome claro, e fixe nele a descrição: dia, hora, local, valor e as regras principais.",
+        ],
+      },
+      {
+        h2: "Passo 2: escolha o formato do jogo",
+        p: [
+          "O formato depende do espaço disponível e do número de jogadores. O baba pode ser de futsal em quadra coberta, society em campo sintético ou futebol de campo em espaço maior. A diferença principal está no tamanho do time: cinco por lado costuma ser o padrão de futsal e quadra, seis ou sete em society, e onze em campo.",
+          "Defina também como será a dinâmica: dois times que jogam o tempo todo, ou três ou mais times em fila, em que o vencedor continua. A fila dá mais jogos para todos quando o grupo é grande, mas exige regras de empate e de entrada. Para pequenos grupos, dois times fixos com troca de jogadores a cada semana bastam.",
+        ],
+      },
+      {
+        h2: "Passo 3: ache a quadra e fixe o horário",
+        p: [
+          "Procure quadras ou campos perto da maioria dos jogadores, porque o deslocamento é o principal motivo de desistência. Compare preço, qualidade do piso, iluminação, vestiário e a possibilidade de reservar o mesmo horário toda semana.",
+          "Fixe um dia e uma hora e mantenha. O baba com horário certo vira rotina, e a rotina é o que faz o grupo durar. Faça um teste de três ou quatro semanas e, só depois, decida se o horário funciona para a maioria.",
+        ],
+      },
+      {
+        h2: "Passo 4: calcule o valor por pessoa",
+        p: [
+          "Some o custo da quadra com o do material básico (bola, coletes, água) e divida pelo número de pessoas que costuma jogar. Se a quadra custa R$ 150 por jogo e vão 12 pessoas, o custo é de R$ 12,50 cada. Arredonde para cima e guarde a diferença como pequena reserva do grupo.",
+          "Escolha entre mensalidade, rateio por jogo ou o modelo misto, em que os fixos pagam mensalidade e os avulsos pagam por jogo. O guia sobre mensalidade e rateio da quadra detalha as três opções, e a Calculadora de divisão de despesas faz a conta com cenários de faltas e convidados.",
+        ],
+      },
+      {
+        h2: "Passo 5: combine as regras antes do primeiro jogo",
+        p: [
+          "Regras escritas evitam conflito, e o começo do grupo é a melhor hora para combiná-las, porque ninguém ainda tem interesse particular. Não precisa de um documento extenso: uma mensagem fixada com os pontos principais resolve.",
+        ],
+        ul: [
+          "Quantos jogam por time e como entra o goleiro.",
+          "Prazo para confirmar presença e o que acontece com quem falta sem avisar.",
+          "O que fazer quando sobra ou falta gente: reserva, time incompleto ou dividir a falta.",
+          "Como resolver empate e como a fila de times funciona.",
+          "Valor, forma de pagamento (Pix, por exemplo) e regra para convidados.",
+          "Conduta: o que se espera em campo e o que acontece em caso de briga.",
+        ],
+      },
+      {
+        h2: "Passo 6: faça um primeiro jogo bem organizado",
+        p: [
+          "O primeiro jogo define a impressão do grupo. Chegue cedo, confira a quadra, leve bola e coletes e confirme a lista dois dias antes. Se o grupo ainda não sabe o nível de cada jogador, peça que cada um se classifique em abaixo da média, na média ou acima da média, e use o Sorteador de times equilibrados para montar times parelhos.",
+          "Ao final, pergunte o que funcionou e o que não. Duas ou três perguntas rápidas no grupo (horário, quadra, valor) bastam para ajustar o segundo jogo.",
+        ],
+      },
+      {
+        h2: "Passo 7: acompanhe os primeiros meses",
+        p: [
+          "O primeiro mês mostra quem vem de fato. Anote presenças e faltas, ajuste a lista de reservas e convide novos jogadores se o número de confirmados estiver baixo. Em geral, o baba se estabiliza entre o segundo e o terceiro mês, e é nessa hora que vale pensar em ranking, camisas e pequenos torneios internos para manter o interesse.",
+        ],
+      },
+      {
+        h2: "Erros comuns de quem começa um baba",
+        ul: [
+          "Começar sem horário fixo e tentar marcar jogo semana a semana.",
+          "Convidar gente demais de uma vez e não ter quadra para todos.",
+          "Deixar para combinar o dinheiro depois, quando já existe constrangimento.",
+          "Não ter regra para falta, e assim o grupo vai esvaziando sem ninguém perceber.",
+          "Centralizar tudo em uma única pessoa, que acaba desistindo por cansaço.",
+          "Esquecer de registrar o que foi combinado em um lugar que todos consigam ler.",
+        ],
+      },
+      {
+        h2: "Ferramentas gratuitas para começar",
+        p: [
+          "O Draft Play oferece ferramentas gratuitas que ajudam nesses primeiros passos, todas sem cadastro e direto no navegador: o Organizador de lista de presença, para controlar quem confirmou e quem está na reserva; o Sorteador de times equilibrados, que usa o nível e a posição de cada jogador; a Calculadora de divisão de despesas, para o valor por pessoa; e o Modelo de controle financeiro, para registrar quem pagou. Quando o grupo crescer, o app completo reúne tudo em um só lugar.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes de quem está começando",
+        ul: [
+          "Quantos jogadores preciso para começar? Para um jogo de cinco contra cinco, dez confirmados. Como sempre há faltas, convide de 12 a 16 pessoas.",
+          "Vale começar com um torneio? Em geral, é melhor começar com jogos semanais e deixar o torneio para depois do segundo ou terceiro mês, quando o grupo já se conhece.",
+          "Preciso de árbitro? No baba, normalmente não. A marcação é combinada entre os jogadores, e as regras de conduta resolvem os desentendimentos. Em torneios, vale ter alguém para apitar.",
+          "Como convencer pessoas a virem toda semana? Horário fixo, jogos equilibrados e dinheiro claro são os maiores atrativos. Ninguém quer ir a um jogo onde um time sempre ganha de goleada ou onde o horário muda toda hora.",
+          "E se o grupo perder jogadores nas primeiras semanas? É normal. Mantenha a lista de interessados, convide novos e não mude as regras por causa de uma semana ruim.",
+        ],
+      },
+      {
+        h2: "Checklist para começar",
+        ul: [
+          "Entre 12 e 16 pessoas convidadas por mensagem direta.",
+          "Formato definido: quantos por time e se haverá fila.",
+          "Quadra encontrada e horário fixo por pelo menos um mês.",
+          "Valor por pessoa calculado, com Pix e margem de segurança.",
+          "Regras principais escritas e fixadas no grupo.",
+          "Primeiro jogo com times sorteados por nível e um balanço rápido ao final.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "como-organizar-torneio-interno-de-futebol-amador",
+    title: "Como organizar um torneio de futebol amador passo a passo",
+    description:
+      "Como organizar um torneio de futebol amador: escolher o formato, calcular jogos e tempo, fazer o orçamento, montar tabela, regulamento e controlar resultados.",
+    published: "2026-11-26",
+    updated: "2026-11-26",
+    intro:
+      "Organizar um torneio de futebol amador dá trabalho, mas segue sempre as mesmas etapas: escolher o formato, calcular se tudo cabe no tempo da quadra, fechar o orçamento, escrever o regulamento e controlar os resultados. Quem faz isso na ordem certa evita as duas piores situações de qualquer campeonato, o dinheiro que não fecha e o jogo que começa sem ninguém saber as regras. Este guia percorre cada etapa, com contas de exemplo e com os modelos gratuitos do Draft Play para cada uma.",
+    sections: [
+      {
+        h2: "Etapa 1: defina o objetivo e o número de equipes",
+        p: [
+          "Antes de pensar em tabela, responda três perguntas: quantas equipes vão jogar, em quantos dias e com quanto de quadra disponível. Um torneio de um dia, com seis a oito equipes, é muito diferente de um campeonato de pontos corridos que dura meses. O número de equipes define o formato, e o tempo disponível define o tamanho do campeonato.",
+          "Tenha também uma reserva de equipes, porque sempre alguém desiste. Se o formato comporta oito, convide dez e feche as inscrições com um prazo e um valor, que faz o compromisso ser levado a sério.",
+        ],
+      },
+      {
+        h2: "Etapa 2: escolha o formato",
+        ul: [
+          "Pontos corridos: todos jogam contra todos, vence quem somar mais pontos. É o mais justo, mas exige muitos jogos: com 8 equipes em turno único são 28 jogos, e em ida e volta, 56.",
+          "Mata-mata: quem perde está eliminado. É o mais rápido, porque n equipes fazem n menos 1 jogos (8 equipes fazem 7), mas metade das equipes joga apenas uma vez.",
+          "Fase de grupos com mata-mata: as equipes se dividem em grupos, e os melhores avançam. Com 8 equipes em dois grupos de 4, são 12 jogos na fase de grupos, mais 2 semifinais e a final, num total de 15 (ou 16, se houver disputa de 3º lugar).",
+        ],
+      },
+      {
+        h2: "Etapa 3: calcule o tempo que o torneio leva",
+        p: [
+          "A conta do tempo muda tudo. Multiplique o número de jogos pela duração da partida mais o intervalo, e divida pelo número de campos. Seis equipes em pontos corridos, turno único, têm 15 jogos em cinco rodadas. Com partidas de 20 minutos, intervalo de 5 e um só campo, o torneio dura 370 minutos, ou seis horas e dez minutos. Com três campos, cai para duas horas.",
+          "Deixe uma folga de 10% a 20% para atrasos, aquecimento e cerimônia de premiação. A Calculadora de torneio faz essa conta para mata-mata, pontos corridos e fase de grupos, e o modelo de Calendário de jogos distribui os horários de cada partida.",
+        ],
+      },
+      {
+        h2: "Etapa 4: faça o orçamento",
+        p: [
+          "O orçamento responde a uma pergunta que decide tudo: quanto cobrar de cada equipe. Liste as despesas (quadra, arbitragem, troféus, água e material) e as outras receitas (patrocínio, venda de bebidas), e divida a diferença pelo número de equipes.",
+          "Exemplo: oito equipes, despesas de R$ 1.200 (quadra R$ 600, arbitragem R$ 400 e troféus R$ 200) e R$ 200 de patrocínio. A inscrição é (1.200 menos 200) dividido por 8, ou R$ 125 por equipe. Com dez equipes, cai para R$ 100. O modelo de Orçamento do torneio faz essa conta automaticamente. Reserve de 5% a 10% para imprevistos.",
+        ],
+      },
+      {
+        h2: "Etapa 5: escreva o regulamento",
+        p: [
+          "O regulamento é o contrato do torneio. Ele define formato, pontuação, duração, atraso e W.O., cartões, desempate e o que acontece nos casos omissos. As brigas de campeonato quase sempre nascem de regras que ninguém escreveu antes.",
+          "Use o Gerador de regulamento do Draft Play para ter um texto-base e ajuste ao seu caso. Divulgue a todas as equipes antes do primeiro jogo e peça que um representante de cada uma leia e concorde. Escolha também a ordem de desempate, como número de vitórias, saldo de gols, gols marcados, confronto direto e sorteio.",
+        ],
+      },
+      {
+        h2: "Etapa 6: monte a tabela e o calendário",
+        p: [
+          "Com o formato e o regulamento fechados, gere a tabela de jogos. No mata-mata, as melhores equipes são cabeças de chave e só se encontram nas fases finais; se o número de equipes não é potência de 2, as melhores avançam direto com um bye. Na fase de grupos, as equipes se distribuem em serpentina para equilibrar os grupos.",
+          "Os modelos gratuitos de Tabela de mata-mata, Fase de grupos e Pontos corridos geram a tabela correspondente. Depois, o Calendário de jogos coloca horário e campo em cada partida, para que cada equipe saiba quando joga.",
+        ],
+      },
+      {
+        h2: "Etapa 7: controle presença, resultados e artilharia",
+        p: [
+          "Durante o torneio, o controle é o que sustenta a credibilidade. Use a Lista de presença por equipe para conferir quem está inscrito, a Súmula de resultados para anotar o placar de cada jogo e a Tabela de artilharia para acompanhar os gols de cada jogador. Atualize a classificação ao final de cada rodada e divulgue no grupo.",
+          "Registre também as ocorrências, como cartões, atrasos e W.O. Essa memória protege a organização quando surge uma contestação.",
+        ],
+      },
+      {
+        h2: "Etapa 8: encerre bem",
+        p: [
+          "Faça a entrega de prêmios com todos presentes, agradeça às equipes e publique o resultado final, com campeão, vice, artilheiro e fair-play. Faça também a prestação de contas, com o total arrecadado, as despesas e o saldo. Quem organiza o torneio de forma transparente tem equipes de sobra no ano seguinte.",
+          "Anote o que deu certo e o que não deu para a próxima edição: atrasos, regras que causaram confusão, horários ruins. Esse balanço é o que faz o segundo torneio ser melhor que o primeiro.",
+        ],
+      },
+      {
+        h2: "Erros comuns na organização de torneios",
+        ul: [
+          "Não calcular a duração total e descobrir no meio do dia que a quadra acaba antes.",
+          "Abrir inscrições sem saber o orçamento e cobrar um valor que não cobre as despesas.",
+          "Divulgar o regulamento só no dia do primeiro jogo.",
+          "Deixar o desempate em aberto, o que gera suspeita de favorecimento.",
+          "Misturar o dinheiro do torneio com a conta pessoal, sem registro.",
+          "Não ter um responsável por registrar placares e cartões durante os jogos.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre torneios",
+        ul: [
+          "Quantas equipes é o ideal para um torneio de um dia? Entre seis e oito equipes em fase de grupos com mata-mata costuma caber em uma tarde com dois campos. Acima disso, o dia fica longo.",
+          "Como evitar que equipes desistam depois de inscritas? Cobre a inscrição com antecedência, tenha equipes reserva e deixe claro no regulamento que a desistência não devolve o valor depois de uma data.",
+          "Preciso de árbitro profissional? Em torneio, é recomendável, porque tira da organização o peso de decidir as marcações. Inclua o custo no orçamento.",
+          "O que é bye? É quando uma equipe avança de fase sem jogar porque o número de participantes não é potência de 2. Costuma ser dado às equipes mais bem colocadas na chave.",
+          "Como definir os cabeças de chave? Pelo desempenho em torneios anteriores, por ranking do grupo ou por sorteio, se for a primeira edição. Registre o critério no regulamento.",
+          "Posso usar o mesmo regulamento todo ano? Pode e deve, ajustando o que mudou. Um regulamento que evolui a cada edição é um dos melhores ativos de quem organiza.",
+        ],
+      },
+      {
+        h2: "Checklist do torneio",
+        ul: [
+          "Número de equipes, datas e local definidos, com equipes reserva.",
+          "Formato escolhido de acordo com o tempo e o número de campos.",
+          "Duração total calculada, com folga de 10% a 20%.",
+          "Orçamento fechado e valor da inscrição definido.",
+          "Regulamento divulgado e aceito por todas as equipes.",
+          "Tabela, calendário, súmulas e lista de presença impressos.",
+          "Prestação de contas e balanço ao final.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "regras-de-conduta-e-fair-play-no-baba",
+    title: "Regras de conduta no baba: cartões, briga e fair-play",
+    description:
+      "Como combinar regras de conduta no baba: cartões, xingamento, falta violenta, briga, reclamação de arbitragem e fair-play, com sanções claras e justas.",
+    published: "2026-11-26",
+    updated: "2026-11-26",
+    intro:
+      "Todo baba tem um momento em que alguém se exalta: uma entrada dura, uma reclamação sem fim, uma discussão que termina em empurrão. Sem regras de conduta combinadas, o grupo decide na hora, no calor da discussão, e quase sempre de modo desigual. Combinar antes o que se espera, o que é falta grave e qual é a consequência é o que mantém o baba agradável para todos e evita a saída silenciosa dos jogadores que não querem mais passar por aquilo.",
+    sections: [
+      {
+        h2: "Por que combinar a conduta antes",
+        p: [
+          "Regra criada depois do problema parece perseguição. Se o grupo decide a punição depois que a briga acontece, o jogador envolvido vai achar que a regra foi feita contra ele, e quem é amigo dele vai defendê-lo. Se a regra existe antes, a punição é só a aplicação do que todos aceitaram.",
+          "A conduta também protege o jogo. Quando as entradas violentas e as reclamações constantes são toleradas, os jogadores mais cuidadosos passam a evitar o baba, e o grupo perde exatamente quem o mantinha agradável.",
+        ],
+      },
+      {
+        h2: "O que costuma ser considerado falta de conduta",
+        ul: [
+          "Entrada violenta, com intenção de machucar, ou jogada perigosa de forma repetida.",
+          "Xingamento, ofensa pessoal, discriminação de qualquer tipo.",
+          "Agressão física ou ameaça, que devem ter consequência imediata.",
+          "Reclamação constante de marcações, que atrasa o jogo e desgasta todo mundo.",
+          "Contestar o placar ou a decisão de desempate depois que ela foi tomada.",
+          "Faltar sem avisar de forma repetida ou chegar sempre atrasado.",
+          "Danificar material da quadra ou do grupo.",
+        ],
+      },
+      {
+        h2: "Quem decide as faltas no baba",
+        p: [
+          "A maioria dos babas não tem árbitro, e a marcação das faltas é combinada entre os jogadores. Isso funciona se houver um princípio simples: quem sofreu a falta fala, e quem cometeu aceita, sem longas discussões. Em dúvida, a bola fica com quem reclamou e o jogo segue.",
+          "Para decisões mais sérias, como suspensão, escolha uma pessoa ou um pequeno grupo, de preferência o organizador e mais dois jogadores respeitados, que decida de acordo com as regras escritas. Evite decidir em votação aberta com todos, porque o resultado depende de amizades.",
+        ],
+      },
+      {
+        h2: "Cartões no baba: amarelo e vermelho",
+        p: [
+          "Alguns grupos usam cartões como no futebol oficial, e funciona bem para dar um sinal claro. O amarelo é um aviso, e o vermelho tira o jogador da partida. O importante é combinar o que cada cartão significa e o que ele gera depois do jogo.",
+          "Um modelo simples: o amarelo avisa e é anotado, dois amarelos no mesmo jogo viram vermelho e vermelho tira o jogador da partida. Se o grupo quiser um campeonato de fair-play, o número de cartões pode alimentar um ranking, em que ganha quem tiver menos.",
+        ],
+      },
+      {
+        h2: "Sanções proporcionais e iguais para todos",
+        p: [
+          "A sanção precisa ser proporcional à falta. Reclamar demais merece um aviso. Uma entrada violenta pode merecer a saída do jogo e uma partida de suspensão. Agressão física merece a suspensão por um período maior, e até a exclusão do grupo em caso grave ou repetido.",
+          "O ponto mais importante é a igualdade: a regra vale para o melhor jogador, para o amigo do organizador e para o recém-chegado. Uma única exceção ensina ao grupo que a regra não vale, e a partir daí ela perde o sentido. Registre a decisão e o motivo para que não haja dúvida depois.",
+        ],
+      },
+      {
+        h2: "Como conversar com um jogador problemático",
+        p: [
+          "Antes de aplicar uma sanção formal, converse. Faça isso em particular, longe do grupo, com calma e dando exemplos do que aconteceu. Muitas vezes o jogador nem percebe o efeito que causa, e uma conversa resolve. Evite expor a pessoa na mensagem do grupo, que só aumenta o conflito.",
+          "Se o comportamento se repete depois da conversa, aplique a regra combinada sem exceção. Explique que a decisão é por causa da conduta, e não da pessoa, e deixe claro o caminho para voltar, por exemplo cumprir a suspensão e jogar sem incidentes.",
+        ],
+      },
+      {
+        h2: "Fair-play como cultura do grupo",
+        p: [
+          "Regra evita o pior, mas é a cultura do grupo que faz o baba ser um bom lugar. Cumprimentar o adversário ao final, ajudar o jogador que caiu, reconhecer a falta cometida e não discutir o placar são hábitos que se espalham quando os mais experientes dão o exemplo.",
+          "Reconhecer o fair-play também ajuda. Um ranking de fair-play, uma menção no resumo da semana ou um prêmio simbólico no fim da temporada mostram que o grupo valoriza o bom comportamento tanto quanto os gols.",
+        ],
+      },
+      {
+        h2: "Erros comuns ao lidar com conduta",
+        ul: [
+          "Decidir a punição na hora, no calor da discussão.",
+          "Aplicar regras diferentes para amigos e desconhecidos.",
+          "Expor o jogador no grupo de mensagens.",
+          "Ignorar comportamentos pequenos e repetidos até virarem um problema grande.",
+          "Criar regras demais, que ninguém lembra, em vez de poucas regras claras.",
+          "Não registrar as decisões, o que permite contestação depois.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre conduta",
+        ul: [
+          "Posso expulsar um jogador do grupo? Pode, em casos graves ou repetidos, desde que a regra tenha sido combinada e a decisão tenha sido tomada de forma coletiva, com registro do motivo.",
+          "O que fazer se o jogador problemático é muito amigo do organizador? Aplicar a mesma regra, sem exceção. Se o organizador não consegue, outra pessoa do grupo deve decidir o caso.",
+          "Como lidar com reclamações constantes? Combine que a marcação da falta é de quem sofreu, e que discussão longa vale um aviso. Se persistir, converse em particular.",
+          "O cartão amarelo deve gerar suspensão? Depende do grupo. Um modelo comum é acumular um número de amarelos (por exemplo três) antes de ficar fora de um jogo.",
+          "Vale ter um código de conduta escrito? Vale, desde que curto: poucas regras claras funcionam melhor que um texto longo que ninguém lê.",
+        ],
+      },
+      {
+        h2: "Checklist de conduta",
+        ul: [
+          "Escreva as regras de conduta e fixe no grupo antes de qualquer problema.",
+          "Defina o que é falta leve, grave e gravíssima, com sanção para cada nível.",
+          "Escolha quem decide os casos sérios, de preferência um pequeno grupo.",
+          "Aplique as mesmas regras a todos, sem exceção.",
+          "Converse em particular antes de punir, quando for possível.",
+          "Registre as decisões e valorize o fair-play.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "como-manter-o-baba-funcionando",
+    title: "Como manter o baba funcionando: evitar que o grupo acabe",
+    description:
+      "Por que o baba acaba e como mantê-lo vivo: horário fixo, regras claras, renovação de jogadores, dinheiro transparente, variedade e pequenas tradições do grupo.",
+    published: "2026-11-26",
+    updated: "2026-11-26",
+    intro:
+      "A maioria dos babas não acaba por briga, e sim por desgaste: o horário vai ficando ruim, os mesmos jogadores faltam, o organizador cansa e, num dia qualquer, ninguém marca o jogo da semana seguinte. Quem organiza sabe como é difícil recomeçar depois de uma pausa longa. Este guia reúne o que ajuda um baba a durar anos: rotina, divisão de tarefas, renovação de jogadores, dinheiro às claras e pequenas tradições que dão motivo para voltar.",
+    sections: [
+      {
+        h2: "Por que os babas acabam",
+        p: [
+          "As causas se repetem. O organizador faz tudo sozinho e se cansa. As faltas viram rotina e o jogo fica fraco. A quadra sobe de preço e o grupo não decide quem paga o aumento. Os jogadores mudam de cidade, de turno de trabalho ou de fase da vida, e ninguém novo chega para substituí-los. Em geral, o fim não vem de uma crise, vem da soma de pequenas perdas que ninguém tratou.",
+          "A boa notícia é que quase todas as causas têm prevenção simples. A maior parte delas está na organização, e não no talento dos jogadores.",
+        ],
+      },
+      {
+        h2: "Mantenha uma rotina previsível",
+        p: [
+          "Dia, hora e local fixos formam o hábito. Quando o jogo muda toda semana, o jogador precisa decidir se vai a cada vez, e a decisão cansa. Com horário fixo, a presença deixa de ser uma escolha e vira parte da semana.",
+          "Mude o horário só com avisos antecipados e com a concordância da maioria. Se uma mudança for necessária, teste por algumas semanas e volte atrás se não funcionar.",
+        ],
+      },
+      {
+        h2: "Divida o trabalho entre mais de uma pessoa",
+        p: [
+          "O baba que depende de uma única pessoa dura enquanto essa pessoa tiver energia. Divida as tarefas: um cuida da lista de presença, outro do dinheiro, outro da quadra e do material. Se possível, alterne os papéis a cada temporada para ninguém se sentir sobrecarregado.",
+          "Dividir também aumenta a confiança. Quando há duas pessoas conferindo o caixa ou a lista, as dúvidas diminuem e o organizador deixa de ser o único alvo das reclamações.",
+        ],
+      },
+      {
+        h2: "Renove o grupo continuamente",
+        p: [
+          "Todo grupo perde jogadores com o tempo. Se não entra gente nova, o baba envelhece e esvazia. Mantenha uma lista de interessados, convide amigos dos jogadores e dê chance a quem chega, com a lista de reservas funcionando e as regras de convidados claras.",
+          "Procure equilíbrio entre antigos e novos. Se o grupo antigo é muito fechado, quem chega se sente intruso e desiste rápido. Um sorteio equilibrado por nível ajuda, porque mistura todos nos times e evita a formação de panelinhas.",
+        ],
+      },
+      {
+        h2: "Dinheiro transparente evita desgaste",
+        p: [
+          "Cobranças confusas e caixa pouco claro desgastam qualquer grupo. Combine valor, vencimento e forma de pagamento, registre cada pagamento e mostre o saldo ao grupo uma vez por mês. O guia sobre mensalidade e rateio da quadra detalha como fazer isso, e o Modelo de controle financeiro gratuito ajuda no registro.",
+          "Quando o preço da quadra aumentar, avise com antecedência, mostre a conta e decida com o grupo como será repartido o aumento. Surpresas de preço são um dos principais motivos de saída.",
+        ],
+      },
+      {
+        h2: "Crie pequenas tradições",
+        p: [
+          "O que faz o grupo valer a pena além do jogo são as tradições: o churrasco do fim da temporada, o torneio interno do aniversário do baba, a camisa do grupo, o troféu de artilheiro. Elas dão identidade e motivo para voltar mesmo nas semanas em que o jogo está fraco.",
+          "Rankings e estatísticas também funcionam como tradição. Um ranking de artilheiros, assistências e fair-play, divulgado com carinho toda semana, cria uma disputa leve que sustenta o interesse. O guia sobre ranking mostra como montar, e o guia de torneio interno mostra como organizar um campeonato do grupo.",
+        ],
+      },
+      {
+        h2: "Varie sem perder a rotina",
+        p: [
+          "Rotina demais cansa. Uma vez por mês, mude o formato: um jogo com times sorteados por nível diferente, um torneio relâmpago, um jogo com regras especiais, como gol só de fora da área. Pequenas variações renovam o interesse sem mexer no horário e no local, que continuam como âncora.",
+        ],
+      },
+      {
+        h2: "Saiba reconhecer os sinais de alerta",
+        ul: [
+          "Mais de duas semanas seguidas com menos jogadores do que o necessário.",
+          "Os mesmos jogadores sempre faltando, sem aviso e sem retorno.",
+          "Reclamações repetidas sobre horário, quadra ou valor sem resposta do grupo.",
+          "O organizador comentando que está cansado ou sobrecarregado.",
+          "Pouca ou nenhuma entrada de jogadores novos nos últimos meses.",
+          "Discussões frequentes sobre sorteio, empate ou dinheiro.",
+        ],
+      },
+      {
+        h2: "Como o Draft Play ajuda",
+        p: [
+          "O Draft Play concentra o que mais desgasta o organizador: lista de presença com reservas, sorteio equilibrado, financeiro com Pix e rankings de gols, assistências e fair-play. Com isso, o trabalho que antes dependia de uma pessoa fica distribuído e visível para todo o grupo. Se preferir testar sem cadastro, as ferramentas gratuitas do site cobrem presença, sorteio, divisão de despesas e controle financeiro.",
+        ],
+      },
+      {
+        h2: "Perguntas frequentes sobre manter o grupo vivo",
+        ul: [
+          "O baba pode funcionar sem organizador fixo? Pode, se as tarefas forem divididas e rodarem entre vários jogadores. O risco está em depender de uma pessoa só.",
+          "Quantas pessoas são ideais no grupo? Cerca de 16 a 20 para um baba semanal de dois ou três times, o que garante dez ou mais confirmados mesmo com faltas.",
+          "Como recomeçar um baba que parou? Faça um convite direto aos antigos jogadores, escolha um horário simples, combine as regras de novo e faça um primeiro jogo com sorteio equilibrado, para dar sensação de recomeço.",
+          "E se a quadra fechar? Mantenha uma lista de quadras alternativas por região. Quem tem plano B perde menos tempo entre uma quadra e outra.",
+          "O que fazer com jogadores que sempre faltam? Converse com eles, registre as faltas e aplique a regra combinada. Muitos só precisam de um lembrete de que a vaga tem demanda.",
+        ],
+      },
+      {
+        h2: "Checklist para o baba durar",
+        ul: [
+          "Dia, hora e local fixos, com mudanças só avisadas e combinadas.",
+          "Tarefas divididas entre pelo menos duas ou três pessoas.",
+          "Lista de interessados e entrada contínua de jogadores novos.",
+          "Dinheiro registrado e saldo mostrado ao grupo todo mês.",
+          "Ao menos uma tradição por temporada: torneio, churrasco ou camisa.",
+          "Revisão trimestral: o que está funcionando e o que está cansando o grupo.",
         ],
       },
     ],

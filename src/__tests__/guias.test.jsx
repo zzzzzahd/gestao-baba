@@ -8,8 +8,8 @@ import GuiasPage from '../pages/GuiasPage';
 import GuiaPage from '../pages/GuiaPage';
 
 describe('dados dos guias', () => {
-  it('tem 6 guias com slugs únicos, minúsculos e sem espaços', () => {
-    expect(GUIAS).toHaveLength(6);
+  it('tem 10 guias com slugs únicos, minúsculos e sem espaços', () => {
+    expect(GUIAS).toHaveLength(10);
     const slugs = GUIAS.map((g) => g.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     slugs.forEach((s) => expect(s).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/));
