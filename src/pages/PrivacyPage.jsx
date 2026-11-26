@@ -32,7 +32,7 @@ const PrivacyPage = () => {
           </button>
           <div>
             <h1 className="text-xl font-black uppercase italic tracking-tighter">Privacidade</h1>
-            <p className="text-[10px] text-text-muted font-bold uppercase">Versão 1.1 — Ago/2026</p>
+            <p className="text-[10px] text-text-muted font-bold uppercase">Versão 1.2 — Nov/2026</p>
           </div>
         </div>
 
@@ -139,6 +139,24 @@ const PrivacyPage = () => {
                 className="text-cyan-electric underline"
               >policies.google.com/technologies/partner-sites</a>.
             </p>
+            <p className="mt-2">
+              <strong>Consentimento.</strong> Ao abrir o site, você pode aceitar ou
+              rejeitar o uso de cookies para personalização de anúncios. Sem aceitar,
+              você ainda pode ver anúncios, mas eles não são personalizados com base no
+              seu uso.
+            </p>
+            <p className="mt-2">
+              <strong>Medição de audiência.</strong> Usamos o Plausible Analytics para
+              medir de forma agregada quais páginas são visitadas. Ele não usa cookies
+              de rastreamento e não cria um perfil individual de quem visita.
+            </p>
+            <p className="mt-2">
+              <strong>Ferramentas gratuitas.</strong> Nas ferramentas e nos modelos
+              públicos (sorteador, calculadora, tabelas e planilhas), os cálculos
+              acontecem no seu navegador. O que você digita ali não é enviado a nenhum
+              servidor do Draft Play, e a lista de jogadores do sorteador fica guardada
+              apenas no próprio navegador, que você pode limpar a qualquer momento.
+            </p>
           </Section>
 
           <Section title="5. Por quanto tempo guardamos">
@@ -229,7 +247,7 @@ const PrivacyPage = () => {
         <PublicPagesFooter current="privacidade" className="pb-2" />
 
         <p className="text-center text-[10px] text-text-muted font-bold uppercase tracking-widest pb-4">
-          Draft Play · LGPD v1.1 · Ago/2026
+          Draft Play · LGPD v1.2 · Nov/2026
         </p>
       </main>
     </div>

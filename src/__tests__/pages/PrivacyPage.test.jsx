@@ -30,8 +30,8 @@ describe('PrivacyPage — estrutura', () => {
 
   it('exibe versão e data da política', () => {
     renderPage();
-    expect(screen.getByText(/Versão 1\.1/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Ago\/2026/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Versão 1\.2/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Nov\/2026/i).length).toBeGreaterThan(0);
   });
 
   it('exibe ícone Shield (intro LGPD)', () => {
@@ -207,6 +207,6 @@ describe('PrivacyPage — navegação', () => {
 
   it('exibe rodapé com versão LGPD', () => {
     renderPage();
-    expect(screen.getByText(/Draft Play · LGPD v1\.1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Draft Play · LGPD v1\.2/i)).toBeInTheDocument();
   });
 });

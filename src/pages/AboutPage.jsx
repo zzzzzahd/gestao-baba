@@ -79,7 +79,8 @@ export default function AboutPage() {
             grupo fixo, pode usar as{' '}
             <a href="/ferramentas" className="text-cyan-electric underline">ferramentas gratuitas</a>{' '}
             — sorteador de times equilibrados, calculadora de torneio, tabela de jogos,
-            divisão de despesas e lista de presença, de graça e sem cadastro.
+            divisão de despesas, lista de presença, gerador de regulamento e controle
+            financeiro, de graça e sem cadastro.
           </p>
         </Section>
 
@@ -123,6 +124,43 @@ export default function AboutPage() {
             <strong>Funciona no celular?</strong> Sim, o Draft Play é um app web
             (PWA): dá pra instalar direto do navegador, sem passar pela loja de
             aplicativos.
+          </p>
+        </Section>
+
+        <Section title="Guias, modelos e ferramentas">
+          <p>
+            Além do app, o Draft Play mantém conteúdo público para quem organiza futebol
+            amador com ou sem conta. Os{' '}
+            <a href="/guias" className="text-cyan-electric underline">guias</a>{' '}
+            explicam, com exemplos e números, como sortear times equilibrados, organizar a
+            lista de presença, cobrar mensalidade, definir regras de goleiro e desempate,
+            montar rankings e organizar um torneio. Os{' '}
+            <a href="/modelos-de-torneio" className="text-cyan-electric underline">modelos de torneio</a>{' '}
+            reúnem regulamento, tabelas, calendário, súmula e orçamento, prontos para copiar,
+            imprimir ou baixar.
+          </p>
+        </Section>
+
+        <Section title="Como produzimos o conteúdo">
+          <p>
+            Cada guia mostra a data da última atualização e é revisado quando as regras
+            ou as ferramentas mudam. Os cálculos das ferramentas rodam no seu navegador:
+            o que você digita não é enviado a nenhum servidor do Draft Play. Quando um
+            guia cita um número, como a quantidade de jogos de um torneio, ele vem da
+            mesma conta usada pela ferramenta correspondente.
+          </p>
+          <p>
+            Encontrou um erro ou tem uma sugestão? Escreva para o e-mail de contato
+            abaixo. Correções são feitas na própria página, com a data de atualização.
+          </p>
+        </Section>
+
+        <Section title="Como o Draft Play se sustenta">
+          <p>
+            Jogar é gratuito, e as ferramentas públicas não exigem cadastro. Quem organiza
+            pode assinar o plano de coordenador para criar mais babas e torneios. Algumas
+            páginas públicas podem exibir anúncios do Google AdSense, e a Política de
+            Privacidade explica como ficam os cookies e a personalização de anúncios.
           </p>
         </Section>
 

@@ -15,9 +15,9 @@ const SITE_URL = 'https://www.draftplay.app.br';
 
 const ROUTE_META = {
   '/': {
-    title: 'Draft Play - Gestão de Baba',
+    title: 'Draft Play: App para Organizar Baba e Sortear Times',
     description:
-      'Sistema profissional de gestão de peladas e babas. Sorteio de times, rankings, presenças e financeiro.',
+      'Organize seu baba do sorteio ao caixa: presença com reserva, sorteio equilibrado, placar ao vivo, ranking de gols e financeiro com Pix. Grátis para jogar.',
   },
 
   '/termos': {
@@ -33,9 +33,9 @@ const ROUTE_META = {
   },
 
   '/sobre': {
-    title: 'Sobre - Draft Play',
+    title: 'Sobre o Draft Play: Gestão de Baba e Futebol Amador',
     description:
-      'Conheça o Draft Play: gestão de peladas e babas, sorteio de times, financeiro e ranking em um só lugar.',
+      'Conheça o Draft Play: o que é, para quem serve, como funciona, como se sustenta e como produzimos os guias, modelos e ferramentas para o futebol amador.',
   },
 
   // Fallback usado quando não for possível ler os dados do perfil

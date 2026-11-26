@@ -4,6 +4,9 @@ import '@fontsource/caveat/latin-500.css';
 import '@fontsource/caveat/latin-700.css';
 import AdBanner from '../components/AdBanner';
 import PublicPagesFooter from '../components/PublicPagesFooter';
+import { GUIAS } from '../data/guias';
+import { TOOLS } from '../content/toolsCatalog';
+import { MODELOS, modeloPath } from '../content/modelosCatalog';
 import {
   LogIn, Zap, Users, Shuffle, Radio, UserCheck, Wallet, Trophy,
   Sparkles, MessageCircle, Clock, Flame, ChevronDown, ClipboardCheck,
@@ -141,7 +144,7 @@ const AppShot = ({ file, alt }) => {
 };
 
 const faqs = [
-  { q: 'Dá pra testar sem me cadastrar?', a: 'Dá. As ferramentas gratuitas (sorteador de times, calculadora de torneio, tabela de jogos, divisão de despesas e lista de presença) funcionam sem cadastro. Pra criar um baba e guardar histórico e ranking, é preciso ter conta.' },
+  { q: 'Dá pra testar sem me cadastrar?', a: 'Dá. As ferramentas gratuitas (sorteador de times, calculadora de torneio, tabela de jogos, divisão de despesas, lista de presença, gerador de regulamento e controle financeiro) funcionam sem cadastro. Pra criar um baba e guardar histórico e ranking, é preciso ter conta.' },
   { q: 'Posso entrar só como jogador?', a: 'Pode. Você entra pelo convite do coordenador, confirma presença, acompanha o placar e ganha avaliação, badges e ranking, de graça.' },
   { q: 'O sorteio é automático?', a: 'Sim. O app distribui os confirmados em times equilibrados, com base no nível de cada jogador, definido por votação do próprio grupo.' },
   { q: 'Como o app decide o nível de cada jogador?', a: 'Pela votação do próprio grupo. Os votos extremos são descartados quando há 4 ou mais, e o resultado vira o nível usado no sorteio.' },
@@ -513,6 +516,40 @@ const LandingPage = () => {
               </ol>
             </div>
           </Clipboard>
+        </div>
+      </section>
+
+      {/* Guias, modelos e ferramentas: conteúdo público e links internos */}
+      <section className="max-w-5xl mx-auto px-6 py-14">
+        <Title sub="Conteúdo gratuito, sem cadastro, para quem organiza futebol amador com ou sem o app.">Guias e ferramentas para organizar o baba</Title>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="card-glass p-5 rounded-2xl border border-border-mid space-y-3">
+            <p className="text-sm font-bold">Guias práticos</p>
+            <ul className="space-y-2 text-xs leading-relaxed">
+              {GUIAS.slice(0, 5).map((g) => (
+                <li key={g.slug}><Link to={`/guias/${g.slug}`} className="text-cyan-electric hover:underline">{g.title}</Link></li>
+              ))}
+            </ul>
+            <Link to="/guias" className="inline-block text-xs font-bold text-cyan-electric hover:underline">Ver todos os guias</Link>
+          </div>
+          <div className="card-glass p-5 rounded-2xl border border-border-mid space-y-3">
+            <p className="text-sm font-bold">Ferramentas grátis</p>
+            <ul className="space-y-2 text-xs leading-relaxed">
+              {TOOLS.slice(0, 5).map((t) => (
+                <li key={t.slug}><Link to={t.path} className="text-cyan-electric hover:underline">{t.name}</Link></li>
+              ))}
+            </ul>
+            <Link to="/ferramentas" className="inline-block text-xs font-bold text-cyan-electric hover:underline">Ver todas as ferramentas</Link>
+          </div>
+          <div className="card-glass p-5 rounded-2xl border border-border-mid space-y-3">
+            <p className="text-sm font-bold">Modelos de torneio</p>
+            <ul className="space-y-2 text-xs leading-relaxed">
+              {MODELOS.slice(0, 5).map((m) => (
+                <li key={m.slug}><Link to={modeloPath(m.slug)} className="text-cyan-electric hover:underline">{m.name}</Link></li>
+              ))}
+            </ul>
+            <Link to="/modelos-de-torneio" className="inline-block text-xs font-bold text-cyan-electric hover:underline">Ver todos os modelos</Link>
+          </div>
         </div>
       </section>
 
