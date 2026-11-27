@@ -40,6 +40,12 @@ describe('AboutPage › estrutura', () => {
 
 // ─── Seções de conteúdo ───────────────────────────────────────────────────────
 describe('AboutPage › seções', () => {
+  it('exibe a seção "Quem faz o Draft Play" com o criador', () => {
+    wrap();
+    expect(screen.getByText('Quem faz o Draft Play')).toBeInTheDocument();
+    expect(screen.getByText(/Zharick Dias, criador do Draft Play/)).toBeInTheDocument();
+  });
+
   it('exibe seção "O que é o Draft Play"', () => {
     wrap();
     expect(screen.getByText('O que é o Draft Play')).toBeInTheDocument();

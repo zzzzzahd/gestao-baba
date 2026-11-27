@@ -65,6 +65,23 @@ export default function AboutPage() {
           </p>
         </Section>
 
+        <Section title="Quem faz o Draft Play">
+          <p>
+            Eu sou Zharick Dias, criador do Draft Play. Comecei como organizador de um
+            baba e logo vi como era difícil cuidar de tudo sozinho: o controle financeiro,
+            a lista de presença, o sorteio dos times, as cobranças, e ainda lidar com
+            as cobranças e reclamações no grupo de WhatsApp.
+          </p>
+          <p>
+            Foi daí que nasceu a ideia de um aplicativo que fizesse a maior parte dessa
+            organização por mim. Os recursos do Draft Play vieram da prática: cada
+            função existe porque o baba mostrou, na quadra e no grupo, que ela fazia
+            falta, e outras vieram do que eu achava que seria legal ter. Os guias e as
+            ferramentas gratuitas do site seguem a mesma ideia: contar o que funcionou
+            para organizar um baba sem confusão.
+          </p>
+        </Section>
+
         <Section title="Pra quem é">
           <p>
             Pra qualquer grupo de futebol amador que se organiza com regularidade —
