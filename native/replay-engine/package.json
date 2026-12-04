@@ -1,0 +1,20 @@
+{
+  "name": "draftplay-replay-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Draft Play Replay: gravação com buffer circular local (plugin Capacitor para Android).",
+  "main": "index.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "android/proguard-rules.pro",
+    "index.js"
+  ],
+  "license": "UNLICENSED",
+  "keywords": ["capacitor", "plugin", "native"],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}

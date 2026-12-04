@@ -8,8 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Shield } from 'lucide-react';
 import PublicPagesFooter from '../components/PublicPagesFooter';
 
-const Section = ({ title, children }) => (
-  <div className="space-y-2">
+const Section = ({ title, id, children }) => (
+  <div id={id} className="space-y-2 scroll-mt-6">
     <h2 className="text-[11px] font-black text-cyan-electric uppercase tracking-widest">{title}</h2>
     <div className="text-[13px] text-text-low leading-relaxed space-y-2">{children}</div>
   </div>
@@ -32,7 +32,7 @@ const PrivacyPage = () => {
           </button>
           <div>
             <h1 className="text-xl font-black uppercase italic tracking-tighter">Privacidade</h1>
-            <p className="text-[10px] text-text-muted font-bold uppercase">Versão 1.2 — Nov/2026</p>
+            <p className="text-[10px] text-text-muted font-bold uppercase">Versão 1.2 — Dez/2026</p>
           </div>
         </div>
 
@@ -55,6 +55,7 @@ const PrivacyPage = () => {
               {[
                 'Nome e email (cadastro)',
                 'Foto de perfil (opcional)',
+                'Fotos de partidas enviadas por você (opcional)',
                 'Dados de partidas: gols, assistências, presenças',
                 'Avaliações técnicas recebidas de outros membros do grupo',
                 'Dados financeiros: cobranças e pagamentos dentro do grupo',
@@ -77,6 +78,9 @@ const PrivacyPage = () => {
                 'Controle de presença e financeiro do grupo',
                 'Ranking e estatísticas dentro do grupo',
                 'Monitoramento de erros técnicos (Sentry) — sem dados pessoais',
+                'Medição agregada de uso do site (Plausible), sem cookies e sem identificar você',
+                'Verificação anti-robôs no cadastro e no login (Cloudflare Turnstile)',
+                'Processamento de pagamentos de compras dentro do app (Mercado Pago)',
               ].map(item => (
                 <li key={item} className="flex items-start gap-2">
                   <span className="text-cyan-electric mt-1 shrink-0">·</span>
@@ -93,6 +97,9 @@ const PrivacyPage = () => {
                 'Supabase (banco de dados e autenticação — servidores na região sa-east-1, Brasil)',
                 'Sentry (monitoramento de erros — sem dados pessoais identificáveis)',
                 'Vercel (hospedagem do app)',
+                'Plausible (medição de audiência — sem cookies e sem identificar você)',
+                'Cloudflare (verificação anti-robôs Turnstile no cadastro e no login)',
+                'Mercado Pago (se você comprar Draft Points: o pagamento é feito no ambiente do Mercado Pago e não recebemos nem guardamos os dados do seu cartão)',
                 'Outros membros do seu grupo (apenas nome, foto e estatísticas de jogo)',
               ].map(item => (
                 <li key={item} className="flex items-start gap-2">
@@ -123,6 +130,11 @@ const PrivacyPage = () => {
               ))}
             </ul>
             <p className="mt-2">
+              Os anúncios aparecem apenas em páginas públicas (como a página inicial, "Sobre", guias e perfis
+              públicos). As telas internas do app — grupos, partidas e financeiro — não exibem anúncios.
+              Medimos o uso do site com o Plausible, que não utiliza cookies.
+            </p>
+            <p className="mt-2">
               Você pode desativar a personalização de anúncios do Google a qualquer
               momento em{' '}
               <a
@@ -138,24 +150,6 @@ const PrivacyPage = () => {
                 rel="noopener noreferrer"
                 className="text-cyan-electric underline"
               >policies.google.com/technologies/partner-sites</a>.
-            </p>
-            <p className="mt-2">
-              <strong>Consentimento.</strong> Ao abrir o site, você pode aceitar ou
-              rejeitar o uso de cookies para personalização de anúncios. Sem aceitar,
-              você ainda pode ver anúncios, mas eles não são personalizados com base no
-              seu uso.
-            </p>
-            <p className="mt-2">
-              <strong>Medição de audiência.</strong> Usamos o Plausible Analytics para
-              medir de forma agregada quais páginas são visitadas. Ele não usa cookies
-              de rastreamento e não cria um perfil individual de quem visita.
-            </p>
-            <p className="mt-2">
-              <strong>Ferramentas gratuitas.</strong> Nas ferramentas e nos modelos
-              públicos (sorteador, calculadora, tabelas e planilhas), os cálculos
-              acontecem no seu navegador. O que você digita ali não é enviado a nenhum
-              servidor do Draft Play, e a lista de jogadores do sorteador fica guardada
-              apenas no próprio navegador, que você pode limpar a qualquer momento.
             </p>
           </Section>
 
@@ -213,7 +207,7 @@ const PrivacyPage = () => {
             </p>
           </Section>
 
-          <Section title="9. Exercício de direitos">
+          <Section title="9. Exercício de direitos" id="excluir-conta">
             <p>
               Para exercer seus direitos como titular de dados, você pode:
             </p>
@@ -224,9 +218,42 @@ const PrivacyPage = () => {
               <li>• <strong>Revogar consentimento:</strong> Perfil → Privacidade</li>
               <li>• <strong>Portabilidade:</strong> Exportar dados em formato JSON</li>
             </ul>
+            <p className="mt-3">
+              <strong>Sem acesso ao app?</strong> Peça a exclusão da conta e dos dados associados enviando um
+              e-mail para{' '}
+              <a href="mailto:draftplayapp@gmail.com?subject=Exclus%C3%A3o%20de%20conta" className="text-cyan-electric underline">
+                draftplayapp@gmail.com
+              </a>{' '}
+              com o assunto "Exclusão de conta", a partir do e-mail cadastrado. Respondemos no prazo informado na seção 8.
+            </p>
           </Section>
 
-          <Section title="10. Contato">
+          <Section title="10. Draft Play Replay (vídeo gravado no aparelho)">
+            <p>
+              Disponível apenas no aplicativo Android, nas versões que incluem o recurso. Ele usa a câmera do
+              aparelho para gravar a partida e permite salvar os últimos lances.
+            </p>
+            <ul className="space-y-1 pl-4">
+              {[
+                'Os vídeos ficam guardados somente no aparelho que os gravou. Não são enviados aos nossos servidores nem a terceiros.',
+                'A gravação mantém temporariamente apenas os últimos segundos e descarta o resto automaticamente; ficam salvos somente os replays que você acionar.',
+                'Um vídeo só sai do aparelho se você escolher compartilhá-lo ou exportá-lo para a galeria.',
+                'Você pode excluir qualquer replay a qualquer momento. Desinstalar o app apaga os replays salvos nele.',
+                'Enquanto a câmera grava, o app mostra uma notificação permanente indicando que a gravação está ativa.',
+              ].map(item => (
+                <li key={item} className="flex items-start gap-2">
+                  <span className="text-cyan-electric mt-1 shrink-0">·</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2">
+              Quem aciona a gravação é responsável por avisar os participantes de que a partida está sendo filmada
+              e por obter a autorização dos responsáveis quando houver menores de idade.
+            </p>
+          </Section>
+
+          <Section title="11. Contato">
             <p>
               Dúvidas gerais sobre privacidade:{' '}
               <a href="mailto:draftplayapp@gmail.com" className="text-cyan-electric underline">
@@ -247,7 +274,7 @@ const PrivacyPage = () => {
         <PublicPagesFooter current="privacidade" className="pb-2" />
 
         <p className="text-center text-[10px] text-text-muted font-bold uppercase tracking-widest pb-4">
-          Draft Play · LGPD v1.2 · Nov/2026
+          Draft Play · LGPD v1.2 · Dez/2026
         </p>
       </main>
     </div>

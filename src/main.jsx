@@ -4,6 +4,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { isNativePlatform } from './utils/platform';
 // Fontes locais (subset latin: cobre ã, ç, é). Sem Google Fonts = sem CSS bloqueante.
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -102,7 +103,9 @@ if (document.readyState === 'complete') {
 // ─── PWA: Service Worker via Vite PWA plugin ─────────────────────────────────
 const UPDATE_CHECK_INTERVAL = 60 * 60 * 1000; // 1h — checagem periódica em segundo plano
 
-if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+// No app nativo (Capacitor) os arquivos já vêm empacotados no aparelho: o Service
+// Worker do PWA é desnecessário e só arriscaria servir cache desatualizado.
+if ('serviceWorker' in navigator && !import.meta.env.DEV && !isNativePlatform()) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js')

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Só a pasta de clipes prontos pode ser compartilhada, e só quando o usuário escolhe. -->
+    <no-backup-files-path name="replay_clips" path="replay/clips/" />
+</paths>

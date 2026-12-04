@@ -62,6 +62,7 @@ const ComparisonPage       = lazy(() => import('./pages/ComparisonPage'));
 const TournamentPage       = lazy(() => import('./pages/TournamentPage'));
 const TournamentMatchPage  = lazy(() => import('./pages/TournamentMatchPage'));
 const DpStorePage          = lazy(() => import('./pages/DpStorePage'));
+const ReplayLabPage         = lazy(() => import('./pages/ReplayLabPage')); // Draft Play Replay (só funciona no app Android)
 const NotFoundPage         = lazy(() => import('./pages/NotFoundPage'));
 
 // Componentes que só aparecem em certas situações: fora do bundle de entrada.
@@ -227,6 +228,7 @@ const AppInner = () => {
           <Route path="/torneio/:id" element={<ProtectedRoute><PageWrapper><TournamentPage /></PageWrapper></ProtectedRoute>} />
           <Route path="/torneio/:id/partida/:matchId" element={<ProtectedRoute><PageWrapper><TournamentMatchPage /></PageWrapper></ProtectedRoute>} />
           <Route path="/dpstore" element={<ProtectedRoute><PageWrapper><DpStorePage /></PageWrapper></ProtectedRoute>} />
+          <Route path="/replay" element={<ProtectedRoute><PageWrapper><ReplayLabPage /></PageWrapper></ProtectedRoute>} />
           <Route path="/tournament" element={<Navigate to="/home" replace />} />
           <Route path="/teams" element={<ProtectedRoute><PageWrapper><WatchPage /></PageWrapper></ProtectedRoute>} />
           <Route path="/match" element={<Navigate to="/draw" replace />} />

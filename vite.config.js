@@ -35,7 +35,11 @@ export default defineConfig(({ mode, isSsrBuild }) => {
   // build de produção, pra não interferir nos testes (vitest).
   const ADSENSE_FALLBACK_ID = 'ca-pub-4134218291304726';
   const rawAdsenseId = (env.VITE_ADSENSE_CLIENT_ID || ADSENSE_FALLBACK_ID).trim();
-  const adsenseClientId = mode === 'production'
+  // Build do app Android (Capacitor): `vite build --mode native`. Sem AdSense e sem PWA.
+  const isNativeBuild = mode === 'native';
+  const adsenseClientId = isNativeBuild
+    ? undefined
+    : mode === 'production'
     ? (rawAdsenseId.startsWith('ca-') ? rawAdsenseId : `ca-${rawAdsenseId}`)
     : env.VITE_ADSENSE_CLIENT_ID;
   const adsensePlugin = {
@@ -69,6 +73,7 @@ return {
   authToken: process.env.SENTRY_AUTH_TOKEN,
 }),
     VitePWA({
+      disable: isNativeBuild,
       registerType: 'autoUpdate',
       // src/main.jsx já registra /sw.js manualmente; evita o registerSW.js duplicado.
       injectRegister: false,

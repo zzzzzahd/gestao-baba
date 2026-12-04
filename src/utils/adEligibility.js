@@ -15,6 +15,7 @@
 // tem conteúdo próprio, sem estados vazios/erro/carregamento com anúncio.
 
 import { matchPath } from 'react-router-dom';
+import { isNativePlatform } from './platform';
 
 export const AD_ELIGIBLE_PATTERNS = [
   '/',
@@ -37,11 +38,14 @@ export function rewardedExportEnabled() {
 
 /** Rotas em que o script do AdSense pode existir (banner elegível OU recompensado opcional ligado). */
 export function isAdScriptPath(pathname) {
+  // AdSense não é permitido dentro de app (WebView): no app nativo nunca há script.
+  if (isNativePlatform()) return false;
   if (isAdEligiblePath(pathname)) return true;
   return rewardedExportEnabled()
     && REWARDED_OPTIONAL_PATTERNS.some((p) => matchPath({ path: p, end: true }, pathname));
 }
 
 export function isAdEligiblePath(pathname) {
+  if (isNativePlatform()) return false;
   return AD_ELIGIBLE_PATTERNS.some((pattern) => matchPath({ path: pattern, end: true }, pathname));
 }

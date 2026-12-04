@@ -3,12 +3,13 @@
 // Cartão de perfil público reorganizado com cara de rede social.
 
 import React, { useState, useEffect, useReducer, useCallback } from 'react';
-import { Share2, ExternalLink, Copy, Check, Shield, Globe, Lock, Users, Download, Trash2 } from 'lucide-react';
+import { Share2, ExternalLink, Copy, Check, Shield, Globe, Lock, Users, Download, Trash2, Video } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth }  from '../contexts/AuthContext';
 import { useBaba }  from '../contexts/BabaContext';
 import { supabase } from '../services/supabase';
 import toast        from 'react-hot-toast';
+import { isNativePlatform } from '../utils/platform';
 
 import ProfileHeader      from '../components/ProfileHeader';
 import ProfileStats       from '../components/ProfileStats';
@@ -337,6 +338,24 @@ const ProfilePage = () => {
               </div>
               <ThemeToggle />
             </div>
+          </div>
+        )}
+
+        {/* ── Draft Play Replay (só aparece dentro do app Android) ── */}
+        {tab === 'stats' && isNativePlatform() && (
+          <div className="rounded-2xl bg-surface-1 border border-border-subtle overflow-hidden">
+            <button
+              onClick={() => navigate('/replay')}
+              className="w-full flex items-center justify-between px-4 py-4 hover:bg-surface-2/50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Video size={16} className="text-cyan-electric" />
+                <div className="text-left">
+                  <p className="text-[10px] font-black uppercase text-text-low tracking-widest">Draft Play Replay (beta)</p>
+                  <p className="text-[9px] text-text-muted mt-0.5">Grave os lances com a câmera do celular, tudo guardado no aparelho</p>
+                </div>
+              </div>
+            </button>
           </div>
         )}
 

@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "build:client-only": "vite build",
+    "build:native": "vite build --mode native",
     "preview": "vite preview",
     "generate-icons": "bash generate-icons.sh",
     "test": "vitest run",
@@ -35,12 +36,15 @@
     "test:report:coverage": "node scripts/test-and-report.mjs --coverage --open"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
     "@fontsource/caveat": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/rajdhani": "^5.3.0",
     "@sentry/react": "^10.53.1",
     "@sentry/replay": "^10.76.2",
     "@supabase/supabase-js": "^2.39.0",
+    "draftplay-replay-engine": "file:native/replay-engine",
     "html2canvas": "^1.4.1",
     "lucide-react": "^0.294.0",
     "nanoid": "^5.0.7",
@@ -54,6 +58,7 @@
     "vite-plugin-pwa": "^1.2.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
     "@playwright/test": "^1.61.1",
     "@sentry/vite-plugin": "^5.3.0",
     "@testing-library/jest-dom": "^6.9.1",

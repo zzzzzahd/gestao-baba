@@ -27,6 +27,7 @@ import { fmt, GOAL_MESSAGES } from '../../utils/messages';
 import { useFeatures } from '../../utils/babaMode';
 import { computeDailyTeamStandings } from '../../utils/bracket';
 import toast from 'react-hot-toast';
+import ReplayTriggerButton from '../../components/ReplayTriggerButton';
 
 const formatTime = (s) =>
   `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -1274,6 +1275,12 @@ const StepMatch = ({ drawResult, matchState, setMatchState, onBack, onReset }) =
       )}
 
       <div className="space-y-5">
+
+        {/* Draft Play Replay: só aparece no app Android, com a gravação ligada */}
+        <ReplayTriggerButton
+          matchId={matchId}
+          label={`${currentMatch.teamA?.name ?? 'Time A'} x ${currentMatch.teamB?.name ?? 'Time B'}`}
+        />
 
         {/* Placar + timer */}
         <div className="p-6 rounded-[2.5rem] bg-surface-1 border border-border-mid text-center space-y-4">

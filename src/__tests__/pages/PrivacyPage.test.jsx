@@ -31,7 +31,7 @@ describe('PrivacyPage — estrutura', () => {
   it('exibe versão e data da política', () => {
     renderPage();
     expect(screen.getByText(/Versão 1\.2/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Nov\/2026/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Dez\/2026/i).length).toBeGreaterThan(0);
   });
 
   it('exibe ícone Shield (intro LGPD)', () => {
@@ -60,7 +60,8 @@ describe('PrivacyPage — seções de conteúdo', () => {
     '7. Segurança',
     '8. Encarregado de Dados (DPO)',
     '9. Exercício de direitos',
-    '10. Contato',
+    '10. Draft Play Replay (vídeo gravado no aparelho)',
+    '11. Contato',
   ];
 
   sections.forEach((section) => {
@@ -208,5 +209,41 @@ describe('PrivacyPage — navegação', () => {
   it('exibe rodapé com versão LGPD', () => {
     renderPage();
     expect(screen.getByText(/Draft Play · LGPD v1\.2/i)).toBeInTheDocument();
+  });
+});
+
+
+describe('PrivacyPage — atualização v1.2 (Play Store)', () => {
+  beforeEach(() => { vi.clearAllMocks(); });
+
+  it('cita Plausible, Cloudflare Turnstile e Mercado Pago', () => {
+    renderPage();
+    expect(screen.getAllByText(/Plausible/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Turnstile/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Mercado Pago/i).length).toBeGreaterThan(0);
+  });
+
+  it('esclarece que as telas internas não exibem anúncios', () => {
+    renderPage();
+    expect(screen.getByText(/não exibem anúncios/i)).toBeInTheDocument();
+  });
+
+  it('Replay: vídeo fica só no aparelho e não é enviado', () => {
+    renderPage();
+    expect(screen.getByText(/ficam guardados somente no aparelho/i)).toBeInTheDocument();
+    expect(screen.getByText(/Não são enviados aos nossos servidores/i)).toBeInTheDocument();
+  });
+
+  it('Replay: só sai do aparelho por escolha do usuário', () => {
+    renderPage();
+    expect(screen.getByText(/só sai do aparelho se você escolher/i)).toBeInTheDocument();
+  });
+
+  it('há caminho de exclusão sem o app (âncora #excluir-conta e e-mail)', () => {
+    const { container } = renderPage();
+    expect(container.querySelector('#excluir-conta')).not.toBeNull();
+    expect(screen.getByText(/Sem acesso ao app\?/i)).toBeInTheDocument();
+    const mail = container.querySelector('a[href^="mailto:draftplayapp@gmail.com?subject="]');
+    expect(mail).not.toBeNull();
   });
 });

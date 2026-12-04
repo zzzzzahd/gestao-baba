@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Aparelhos sem câmera podem instalar o app (o Replay simplesmente não funciona neles). -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application>
+        <service
+            android:name="br.app.draftplay.replay.ReplayRecorderService"
+            android:exported="false"
+            android:foregroundServiceType="camera" />
+
+        <activity
+            android:name="br.app.draftplay.replay.ReplayPlayerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+        <provider
+            android:name="br.app.draftplay.replay.ReplayFileProvider"
+            android:authorities="${applicationId}.replay.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/replay_file_paths" />
+        </provider>
+    </application>
+</manifest>
